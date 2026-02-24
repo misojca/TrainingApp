@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using TrainingApp.Server.Data;
 using TrainingApp.Server.Models;
 using TrainingApp.Server.Services;
+using TrainingApp.Server.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,6 +44,8 @@ builder.Services
 
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ITrainingRepository, TrainingRepository>();
+builder.Services.AddScoped<ITrainingService, TrainingService>();
 
 var app = builder.Build();
 
