@@ -1,7 +1,9 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using TrainingApp.Server.DTOs;
 using TrainingApp.Server.Models;
@@ -12,16 +14,29 @@ public sealed class AuthService : IAuthService
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IConfiguration _config;
+    private readonly IEmailService _emailService;
 
-    public AuthService(UserManager<ApplicationUser> userManager, IConfiguration config)
+    public AuthService(
+        UserManager<ApplicationUser> userManager, 
+        IConfiguration config,
+        IEmailService emailService)
     {
         _userManager = userManager;
         _config = config;
+        _emailService = emailService;
     }
 
     public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto, CancellationToken ct)
     {
-        var user = new ApplicationUser { UserName = dto.Email, Email = dto.Email };
+        var user = new ApplicationUser 
+        { 
+            UserName = dto.Email, 
+            Email = dto.Email,
+            EmailConfirmed = false,
+            EmailConfirmationToken = GenerateSecureToken(),
+            EmailConfirmationTokenExpiry = DateTime.UtcNow.AddHours(24)
+        };
+        
         var result = await _userManager.CreateAsync(user, dto.Password);
 
         if (!result.Succeeded)
@@ -29,6 +44,12 @@ public sealed class AuthService : IAuthService
             var message = string.Join("; ", result.Errors.Select(e => e.Description));
             throw new InvalidOperationException(message);
         }
+
+        await _emailService.SendEmailVerificationAsync(
+            user.Email!, 
+            user.UserName!, 
+            user.EmailConfirmationToken!, 
+            ct);
 
         return await BuildAuthResponseAsync(user);
     }
@@ -44,7 +65,51 @@ public sealed class AuthService : IAuthService
             throw new InvalidOperationException("Invalid credentials.");
         }
 
+        if (!user.EmailConfirmed)
+        {
+            throw new InvalidOperationException("Email is not confirmed. Please check your inbox.");
+        }
+
         return await BuildAuthResponseAsync(user);
+    }
+
+    public async Task<bool> ConfirmEmailAsync(string token, CancellationToken ct)
+    {
+        var user = await _userManager.Users
+            .FirstOrDefaultAsync(u => u.EmailConfirmationToken == token, ct);
+
+        if (user is null)
+            return false;
+
+        if (user.EmailConfirmationTokenExpiry < DateTime.UtcNow)
+            return false;
+
+        user.EmailConfirmed = true;
+        user.EmailConfirmationToken = null;
+        user.EmailConfirmationTokenExpiry = null;
+
+        var result = await _userManager.UpdateAsync(user);
+        return result.Succeeded;
+    }
+
+    public async Task ResendConfirmationEmailAsync(string email, CancellationToken ct)
+    {
+        var user = await _userManager.FindByEmailAsync(email)
+            ?? throw new InvalidOperationException("User not found.");
+
+        if (user.EmailConfirmed)
+            throw new InvalidOperationException("Email already confirmed.");
+
+        user.EmailConfirmationToken = GenerateSecureToken();
+        user.EmailConfirmationTokenExpiry = DateTime.UtcNow.AddHours(24);
+        
+        await _userManager.UpdateAsync(user);
+
+        await _emailService.SendEmailVerificationAsync(
+            user.Email!, 
+            user.UserName!, 
+            user.EmailConfirmationToken!, 
+            ct);
     }
 
     private Task<AuthResponseDto> BuildAuthResponseAsync(ApplicationUser user)
@@ -56,7 +121,8 @@ public sealed class AuthService : IAuthService
         {
             new Claim(JwtRegisteredClaimNames.Sub, user.Id),
             new Claim(JwtRegisteredClaimNames.Email, user.Email ?? string.Empty),
-            new Claim(ClaimTypes.NameIdentifier, user.Id)
+            new Claim(ClaimTypes.NameIdentifier, user.Id),
+            new Claim("email_confirmed", user.EmailConfirmed.ToString())
         };
 
         var token = new JwtSecurityToken(
@@ -70,5 +136,13 @@ public sealed class AuthService : IAuthService
         var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
 
         return Task.FromResult(new AuthResponseDto(tokenString, user.Id, user.Email ?? string.Empty));
+    }
+
+    private static string GenerateSecureToken()
+    {
+        var randomBytes = new byte[32];
+        using var rng = RandomNumberGenerator.Create();
+        rng.GetBytes(randomBytes);
+        return Convert.ToBase64String(randomBytes).Replace("+", "-").Replace("/", "_");
     }
 }

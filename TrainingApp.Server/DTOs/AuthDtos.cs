@@ -8,3 +8,10 @@ public sealed record AuthResponseDto(
     string UserId,
     string Email
 );
+
+public sealed record ResendConfirmationDto(string Email);
+
+public sealed record ConfirmEmailDto(
+    string UserId,
+    string Token
+);
