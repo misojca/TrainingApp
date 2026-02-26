@@ -28,4 +28,6 @@ public interface ITrainingService
         int year, 
         int month, 
         CancellationToken ct);
+
+    Task<AvailableDatesDto> GetAvailableDatesAsync(string userId, CancellationToken ct);
 }

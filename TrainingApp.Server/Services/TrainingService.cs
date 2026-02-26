@@ -168,4 +168,55 @@ public sealed class TrainingService : ITrainingService
         }
         return date;
     }
+
+    public async Task<AvailableDatesDto> GetAvailableDatesAsync(string userId, CancellationToken ct)
+    {
+        var trainings = await _repository.GetByUserAsync(userId, ct);
+        var currentYear = DateTime.UtcNow.Year;
+
+        if (!trainings.Any())
+        {
+            return new AvailableDatesDto(
+                Years: [currentYear - 1, currentYear, currentYear + 1],
+                Months: GetAllMonths()
+            );
+        }
+
+        var years = trainings
+            .Select(t => t.TrainingDate.Year)
+            .Distinct()
+            .OrderBy(y => y)
+            .ToList();
+
+        if (!years.Contains(currentYear))
+            years.Add(currentYear);
+        if (!years.Contains(currentYear + 1))
+            years.Add(currentYear + 1);
+
+        years = years.OrderBy(y => y).ToList();
+
+        return new AvailableDatesDto(
+            Years: years,
+            Months: GetAllMonths()
+        );
+    }
+
+    private static List<MonthDto> GetAllMonths()
+    {
+        return new List<MonthDto>
+    {
+        new(1, "January"),
+        new(2, "February"),
+        new(3, "March"),
+        new(4, "April"),
+        new(5, "May"),
+        new(6, "June"),
+        new(7, "July"),
+        new(8, "August"),
+        new(9, "September"),
+        new(10, "October"),
+        new(11, "November"),
+        new(12, "December")
+    };
+    }
 }

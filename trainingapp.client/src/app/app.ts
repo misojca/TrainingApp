@@ -5,13 +5,38 @@ import { AuthService } from './core/services/auth.service';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.html',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink],
-  styleUrl: './app.css'
+  imports: [RouterOutlet, CommonModule, RouterLink],
+  template: `
+    <div class="app-container">
+      <nav class="navbar">
+        <div class="navbar-brand">
+          <a routerLink="/home">💪 Training Tracker</a>
+        </div>
+
+        <div class="navbar-menu">
+          @if (!(authService.isAuthenticated())) {
+            <a routerLink="/login" class="nav-link">Login</a>
+            <a routerLink="/register" class="nav-link">Register</a>
+          } @else {
+            <a routerLink="/trainings" class="nav-link">My Trainings</a>
+            <a routerLink="/progress" class="nav-link">Progress</a>
+            <button (click)="logout()" class="btn-logout">Logout</button>
+          }
+        </div>
+      </nav>
+
+      <main class="main-content">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  `,
+  styleUrls: ['./app.css']
 })
 export class App {
-  title = 'Training Tracker';
-
   constructor(public authService: AuthService) { }
+
+  logout(): void {
+    this.authService.logout();
+  }
 }

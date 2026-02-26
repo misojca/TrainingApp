@@ -39,3 +39,13 @@ public sealed record WeeklyProgressDto(
     double AverageDifficulty,
     double AverageFatigue
 );
+
+public sealed record AvailableDatesDto(
+    List<int> Years,
+    List<MonthDto> Months
+);
+
+public sealed record MonthDto(
+    int Value,
+    string Label
+);

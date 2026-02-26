@@ -146,4 +146,22 @@ public sealed class TrainingController : ControllerBase
             return StatusCode(500, new { message = "Internal server error", details = ex.Message });
         }
     }
+
+    [HttpGet("available-dates")]
+    public async Task<ActionResult<AvailableDatesDto>> GetAvailableDates(CancellationToken ct)
+    {
+        try
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId is null)
+                return Unauthorized();
+
+            var result = await _service.GetAvailableDatesAsync(userId, ct);
+            return Ok(result);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { message = "Internal server error", details = ex.Message });
+        }
+    }
 }
