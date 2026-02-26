@@ -109,13 +109,19 @@ public sealed class TrainingService : ITrainingService
 
         return weeksData
             .OrderBy(x => x.Key)
-            .Select(week => new WeeklyProgressDto(
-                WeekStart: GetWeekStartDate(year, month, week.Key),
-                TotalDuration: week.Value.Sum(t => t.Duration),
-                TrainingCount: week.Value.Count,
-                AverageDifficulty: week.Value.Average(t => t.Difficulty),
-                AverageFatigue: week.Value.Average(t => t.Fatigue)
-            ))
+            .Select(week => {
+                var weekStart = GetWeekStartDate(year, month, week.Key);
+                var weekEnd = weekStart.AddDays(6);
+                return new WeeklyProgressDto(
+                    WeekNumber: week.Key,
+                    StartDate: weekStart,
+                    EndDate: weekEnd,
+                    TotalDuration: week.Value.Sum(t => t.Duration),
+                    TrainingCount: week.Value.Count,
+                    AverageDifficulty: week.Value.Average(t => t.Difficulty),
+                    AverageFatigue: week.Value.Average(t => t.Fatigue)
+                );
+            })
             .ToList();
     }
 

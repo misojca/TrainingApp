@@ -33,7 +33,9 @@ public sealed record TrainingResponseDto(
 );
 
 public sealed record WeeklyProgressDto(
-    DateTime WeekStart,
+    int WeekNumber,
+    DateTime StartDate,
+    DateTime EndDate,
     int TotalDuration,
     int TrainingCount,
     double AverageDifficulty,

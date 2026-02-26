@@ -29,8 +29,21 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () => import('./features/trainings/training-list/training-list.component').then(m => m.TrainingListComponent)
   },
-  { path: 'training/new', component: TrainingFormComponent },
-  { path: 'training/:id/edit', component: TrainingFormComponent },
+  {
+    path: 'training/new',
+    canActivate: [authGuard],
+    component: TrainingFormComponent
+  },
+  {
+    path: 'training/:id/edit',
+    canActivate: [authGuard],
+    component: TrainingFormComponent
+  },
+  {
+    path: 'progress',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/training/progress/progress.component').then(m => m.ProgressComponent)
+  },
   {
     path: '**',
     redirectTo: '/home'
