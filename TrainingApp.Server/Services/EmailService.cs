@@ -17,14 +17,20 @@ public sealed class EmailService : IEmailService
 
     public async Task SendEmailVerificationAsync(string email, string userName, string verificationToken, CancellationToken ct = default)
     {
-        var verificationLink = $"{_settings.FrontendUrl}/verify-email?token={verificationToken}";
+        // URL enkoduj token
+        var encodedToken = Uri.EscapeDataString(verificationToken);
+        var verificationLink = $"{_settings.FrontendUrl}/verify-email?token={encodedToken}";
+
+        _logger.LogInformation($"Original token: '{verificationToken}'");
+        _logger.LogInformation($"Encoded token: '{encodedToken}'");
+        _logger.LogInformation($"Verification link: {verificationLink}");
 
         var subject = "Verifikuj svoj email";
         var body = $@"
             <h2>Hello {userName}!</h2>
             <p>Click on the link below to verify your email:</p>
             <p><a href='{verificationLink}'>Verify email</a></p>
-      
+
         ";
 
         await SendEmailAsync(email, subject, body, ct);

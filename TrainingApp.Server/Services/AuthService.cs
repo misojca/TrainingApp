@@ -15,28 +15,35 @@ public sealed class AuthService : IAuthService
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly IConfiguration _config;
     private readonly IEmailService _emailService;
+    private readonly ILogger<AuthService> _logger;
 
     public AuthService(
         UserManager<ApplicationUser> userManager, 
         IConfiguration config,
-        IEmailService emailService)
+        IEmailService emailService,
+        ILogger<AuthService> logger)
     {
         _userManager = userManager;
         _config = config;
         _emailService = emailService;
+        _logger = logger;
     }
 
-    public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto, CancellationToken ct)
+     public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto, CancellationToken ct)
     {
+        var generatedToken = GenerateSecureToken();
+        _logger.LogInformation($"Generated token for {dto.Email}: '{generatedToken}'");
+        _logger.LogInformation($"Token length: {generatedToken.Length}");
+
         var user = new ApplicationUser 
         { 
             UserName = dto.Email, 
             Email = dto.Email,
             EmailConfirmed = false,
-            EmailConfirmationToken = GenerateSecureToken(),
+            EmailConfirmationToken = generatedToken,
             EmailConfirmationTokenExpiry = DateTime.UtcNow.AddHours(24)
         };
-        
+
         var result = await _userManager.CreateAsync(user, dto.Password);
 
         if (!result.Succeeded)
@@ -44,6 +51,8 @@ public sealed class AuthService : IAuthService
             var message = string.Join("; ", result.Errors.Select(e => e.Description));
             throw new InvalidOperationException(message);
         }
+
+        _logger.LogInformation($"User created successfully for {dto.Email}");
 
         await _emailService.SendEmailVerificationAsync(
             user.Email!, 
@@ -75,20 +84,47 @@ public sealed class AuthService : IAuthService
 
     public async Task<bool> ConfirmEmailAsync(string token, CancellationToken ct)
     {
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            _logger.LogInformation("Token is null or empty");
+            return false;
+        }
+
+        _logger.LogInformation($"Received token: '{token}'");
+        _logger.LogInformation($"Token length: {token.Length}");
+
+        // Dekoduj token ako je bilo kako enkodiran
+        var decodedToken = Uri.UnescapeDataString(token);
+
+        _logger.LogInformation($"Decoded token: '{decodedToken}'");
+        _logger.LogInformation($"Decoded token length: {decodedToken.Length}");
+
+        // Pronađi korisnika sa ovim tokenom
         var user = await _userManager.Users
-            .FirstOrDefaultAsync(u => u.EmailConfirmationToken == token, ct);
+            .FirstOrDefaultAsync(u => u.EmailConfirmationToken == decodedToken, ct);
 
         if (user is null)
+        {
+            _logger.LogInformation("No user found with this token");
             return false;
+        }
+
+        _logger.LogInformation($"User found: {user.Email}");
 
         if (user.EmailConfirmationTokenExpiry < DateTime.UtcNow)
+        {
+            _logger.LogInformation($"Token expired. Expiry: {user.EmailConfirmationTokenExpiry}, Now: {DateTime.UtcNow}");
             return false;
+        }
+
+        _logger.LogInformation("Token is valid, confirming email");
 
         user.EmailConfirmed = true;
         user.EmailConfirmationToken = null;
         user.EmailConfirmationTokenExpiry = null;
 
         var result = await _userManager.UpdateAsync(user);
+        _logger.LogInformation($"Update result: {result.Succeeded}");
         return result.Succeeded;
     }
 

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrainingApp.Server.DTOs;
 using TrainingApp.Server.Services;
@@ -47,6 +48,7 @@ public sealed class AuthController : ControllerBase
         }
     }
 
+    [AllowAnonymous]
     [HttpGet("confirm-email")]
     public async Task<IActionResult> ConfirmEmail([FromQuery] string token, CancellationToken ct)
     {

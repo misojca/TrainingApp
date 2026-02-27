@@ -118,20 +118,32 @@ export class VerifyEmailComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    console.log('VerifyEmailComponent initialized');
+    console.log('Full URL:', window.location.href);
+    console.log('Query params:', this.route.snapshot.queryParams);
+
     const token = this.route.snapshot.queryParamMap.get('token');
 
+    console.log('Token from URL:', token);
+    console.log('Token is null?', token === null);
+    console.log('Token is empty?', token === '');
+
     if (!token) {
+      console.error('No token found in URL!');
       this.errorMessage = 'Invalid verification link.';
       this.isLoading = false;
       return;
     }
 
+    console.log('Calling confirmEmail with token:', token);
     this.authService.confirmEmail(token).subscribe({
       next: (response) => {
+        console.log('Email confirmed successfully:', response);
         this.successMessage = response.message;
         this.isLoading = false;
       },
       error: (error) => {
+        console.error('Email confirmation error:', error);
         this.errorMessage = error.error?.message || 'Verification failed. The link may be expired.';
         this.isLoading = false;
       }

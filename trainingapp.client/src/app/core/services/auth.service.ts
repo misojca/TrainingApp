@@ -30,7 +30,9 @@ export class AuthService {
   }
 
   confirmEmail(token: string): Observable<{ message: string }> {
-    return this.http.get<{ message: string }>(`${this.apiUrl}/confirm-email?token=${token}`);
+    return this.http.get<{ message: string }>(`${this.apiUrl}/confirm-email`, {
+      params: { token }
+    });
   }
 
   resendConfirmation(email: string): Observable<{ message: string }> {

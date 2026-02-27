@@ -216,16 +216,14 @@ export class RegisterComponent {
 
     this.authService.register({ email, password }).subscribe({
       next: (response) => {
-        this.successMessage = response.message;
         this.isLoading = false;
-        
-        setTimeout(() => {
-          this.router.navigate(['/login']);
-        }, 2000);
+        this.successMessage = 'Registration successful! Please check your email and click the verification link to activate your account.';
+        this.registerForm.reset();
       },
       error: (error) => {
-        this.errorMessage = error.error?.message || 'Registration failed. Please try again.';
         this.isLoading = false;
+        this.errorMessage = error.error?.message || 'Registration failed. Please try again.';
+        console.error('Registration error:', error);
       }
     });
   }
