@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterLink, Router, ActivatedRoute } from '@angular/router';
 import { TrainingService } from '../../../core/services/training.service';
 import { ExerciseType, ExerciseTypeLabels, CreateTrainingRequest, TrainingResponse } from '../../../core/models/training.model';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-training-form',
@@ -123,6 +125,9 @@ import { ExerciseType, ExerciseTypeLabels, CreateTrainingRequest, TrainingRespon
             <label for="fatigue">
               Fatigue Level
               <span class="slider-value">{{ trainingForm.get('fatigue')?.value || 5 }} / 10</span>
+              @if (isFutureTraining()) {
+                <span class="disabled-note">(Not applicable for future trainings)</span>
+              }
             </label>
             <input
               type="range"
@@ -131,6 +136,7 @@ import { ExerciseType, ExerciseTypeLabels, CreateTrainingRequest, TrainingRespon
               class="slider"
               min="1"
               max="10"
+              [disabled]="isFutureTraining()"
               required
             />
             <div class="slider-labels">
@@ -249,6 +255,14 @@ import { ExerciseType, ExerciseTypeLabels, CreateTrainingRequest, TrainingRespon
       margin-top: 4px;
     }
 
+    .disabled-note {
+      display: block;
+      color: #ff9800;
+      font-size: 0.85rem;
+      font-weight: normal;
+      margin-top: 4px;
+    }
+
     .slider-group {
       margin-bottom: 32px;
     }
@@ -261,6 +275,12 @@ import { ExerciseType, ExerciseTypeLabels, CreateTrainingRequest, TrainingRespon
       outline: none;
       -webkit-appearance: none;
       appearance: none;
+    }
+
+    .slider:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: linear-gradient(to right, #c3e6cb, #ffeaa7, #f5c6cb);
     }
 
     .slider::-webkit-slider-thumb {
@@ -363,13 +383,14 @@ import { ExerciseType, ExerciseTypeLabels, CreateTrainingRequest, TrainingRespon
     }
   `]
 })
-export class TrainingFormComponent implements OnInit {
+export class TrainingFormComponent implements OnInit, OnDestroy {
   trainingForm!: FormGroup;
   isEdit = false;
   isSubmitting = false;
   errorMessage = '';
   exerciseTypes = Object.values(ExerciseType).filter(v => typeof v === 'number') as ExerciseType[];
   private trainingId: number | null = null;
+  private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
@@ -392,6 +413,28 @@ export class TrainingFormComponent implements OnInit {
         }
       }
     });
+
+    // Osluškuj promene na trainingDate i onemogući/omogući fatigue
+    this.trainingForm.get('trainingDate')?.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.updateFatigueState();
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  private updateFatigueState(): void {
+    const fatigueControl = this.trainingForm.get('fatigue');
+    if (this.isFutureTraining()) {
+      fatigueControl?.disable({ emitEvent: false });
+      fatigueControl?.setValue(5, { emitEvent: false });
+    } else {
+      fatigueControl?.enable({ emitEvent: false });
+    }
   }
 
   private initializeForm(): void {
@@ -418,6 +461,8 @@ export class TrainingFormComponent implements OnInit {
           fatigue: training.fatigue,
           notes: training.notes
         });
+        // Ažuriraj stanje fatigue nakon učitavanja
+        this.updateFatigueState();
       },
       error: (error) => {
         this.errorMessage = 'Failed to load training. Please try again.';
@@ -427,21 +472,40 @@ export class TrainingFormComponent implements OnInit {
   }
 
   onSubmit(): void {
-    if (!this.trainingForm.valid) {
+    if (!this.trainingForm.valid && this.trainingForm.get('fatigue')?.enabled) {
+      return;
+    }
+
+    // Validuj sve osim fatigue ako je disabled
+    const controlsToValidate = Object.keys(this.trainingForm.controls).filter(
+      key => key !== 'fatigue' || this.trainingForm.get('fatigue')?.enabled
+    );
+
+    const isFormValid = controlsToValidate.every(key => {
+      const control = this.trainingForm.get(key);
+      return control?.valid || false;
+    });
+
+    if (!isFormValid) {
       return;
     }
 
     this.isSubmitting = true;
     this.errorMessage = '';
 
-    const formValue = this.trainingForm.value;
+    const formValue = this.trainingForm.getRawValue(); // Koristi getRawValue za disabled kontrole
+    const trainingDate = new Date(formValue.trainingDate);
+
+    // Ako je trening u budućnosti, postavi fatigue na default
+    const fatigueValue = trainingDate > new Date() ? 5 : parseInt(formValue.fatigue);
+
     const request: CreateTrainingRequest = {
-      trainingDate: new Date(formValue.trainingDate).toISOString(),
+      trainingDate: trainingDate.toISOString(),
       exerciseType: parseInt(formValue.exerciseType),
       duration: parseInt(formValue.duration),
       caloriesBurned: parseInt(formValue.caloriesBurned),
       difficulty: parseInt(formValue.difficulty),
-      fatigue: parseInt(formValue.fatigue),
+      fatigue: fatigueValue,
       notes: formValue.notes || undefined
     };
 
@@ -463,6 +527,15 @@ export class TrainingFormComponent implements OnInit {
 
   getExerciseLabel(type: ExerciseType): string {
     return ExerciseTypeLabels[type];
+  }
+
+  isFutureTraining(): boolean {
+    const trainingDateValue = this.trainingForm.get('trainingDate')?.value;
+    if (!trainingDateValue) {
+      return false;
+    }
+    const trainingDate = new Date(trainingDateValue);
+    return trainingDate > new Date();
   }
 
   private formatDateForInput(dateString: string): string {

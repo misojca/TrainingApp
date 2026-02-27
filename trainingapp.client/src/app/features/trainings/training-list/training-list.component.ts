@@ -1,8 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TrainingService } from '../../../core/services/training.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { TrainingResponse, ExerciseTypeLabels } from '../../../core/models/training.model';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-training-list',
@@ -40,7 +43,7 @@ import { TrainingResponse, ExerciseTypeLabels } from '../../../core/models/train
             </thead>
             <tbody>
               @for (training of trainings; track training.id) {
-                <tr>
+                <tr [ngClass]="getTrainingRowClass(training)">
                   <td>{{ formatDate(training.trainingDate) }}</td>
                   <td>
                     <span class="exercise-badge" [class]="getExerciseClass(training.exerciseType)">
@@ -188,8 +191,20 @@ import { TrainingResponse, ExerciseTypeLabels } from '../../../core/models/train
       border-bottom: 1px solid #dee2e6;
     }
 
-    tbody tr:hover {
-      background-color: #f9f9f9;
+    .row-past-training {
+      background-color: #ffebee;
+    }
+
+    .row-past-training:hover {
+      background-color: #ffcdd2;
+    }
+
+    .row-future-training {
+      background-color: #e8f5e9;
+    }
+
+    .row-future-training:hover {
+      background-color: #c8e6c9;
     }
 
     .exercise-badge {
@@ -340,15 +355,33 @@ import { TrainingResponse, ExerciseTypeLabels } from '../../../core/models/train
     }
   `]
 })
-export class TrainingListComponent implements OnInit {
+export class TrainingListComponent implements OnInit, OnDestroy {
   trainings: TrainingResponse[] = [];
   isLoading = true;
   errorMessage = '';
+  private destroy$ = new Subject<void>();
 
-  constructor(private trainingService: TrainingService) { }
+  constructor(
+    private trainingService: TrainingService,
+    private authService: AuthService
+  ) { }
 
   ngOnInit(): void {
     this.loadTrainings();
+
+    // Očisti treninke kada se korisnik odjavi
+    this.authService.currentUser$.pipe(
+      takeUntil(this.destroy$)
+    ).subscribe(user => {
+      if (!user) {
+        this.trainings = [];
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   private loadTrainings(): void {
@@ -425,5 +458,20 @@ export class TrainingListComponent implements OnInit {
 
   getTotalCalories(): number {
     return this.trainings.reduce((sum, training) => sum + training.caloriesBurned, 0);
+  }
+
+  getTrainingRowClass(training: TrainingResponse): string {
+    const trainingDate = new Date(training.trainingDate);
+    const now = new Date();
+
+    if (trainingDate < now) {
+      return 'row-past-training';
+    } else {
+      return 'row-future-training';
+    }
+  }
+
+  isPastTraining(trainingDate: string): boolean {
+    return new Date(trainingDate) < new Date();
   }
 }

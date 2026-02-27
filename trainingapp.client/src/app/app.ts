@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from './core/services/auth.service';
 
@@ -34,9 +34,10 @@ import { AuthService } from './core/services/auth.service';
   styleUrls: ['./app.css']
 })
 export class App {
-  constructor(public authService: AuthService) { }
+  constructor(public authService: AuthService, private router: Router) { }
 
   logout(): void {
     this.authService.logout();
+    this.router.navigate(['/home']);
   }
 }
