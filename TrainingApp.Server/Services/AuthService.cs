@@ -31,9 +31,7 @@ public sealed class AuthService : IAuthService
 
      public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto, CancellationToken ct)
     {
-        var generatedToken = GenerateSecureToken();
-        _logger.LogInformation($"Generated token for {dto.Email}: '{generatedToken}'");
-        _logger.LogInformation($"Token length: {generatedToken.Length}");
+        var generatedToken = GenerateToken();
 
         var user = new ApplicationUser 
         { 
@@ -90,16 +88,9 @@ public sealed class AuthService : IAuthService
             return false;
         }
 
-        _logger.LogInformation($"Received token: '{token}'");
-        _logger.LogInformation($"Token length: {token.Length}");
-
-        // Dekoduj token ako je bilo kako enkodiran
         var decodedToken = Uri.UnescapeDataString(token);
 
-        _logger.LogInformation($"Decoded token: '{decodedToken}'");
-        _logger.LogInformation($"Decoded token length: {decodedToken.Length}");
 
-        // Pronađi korisnika sa ovim tokenom
         var user = await _userManager.Users
             .FirstOrDefaultAsync(u => u.EmailConfirmationToken == decodedToken, ct);
 
@@ -108,8 +99,6 @@ public sealed class AuthService : IAuthService
             _logger.LogInformation("No user found with this token");
             return false;
         }
-
-        _logger.LogInformation($"User found: {user.Email}");
 
         if (user.EmailConfirmationTokenExpiry < DateTime.UtcNow)
         {
@@ -124,7 +113,7 @@ public sealed class AuthService : IAuthService
         user.EmailConfirmationTokenExpiry = null;
 
         var result = await _userManager.UpdateAsync(user);
-        _logger.LogInformation($"Update result: {result.Succeeded}");
+       
         return result.Succeeded;
     }
 
@@ -136,7 +125,7 @@ public sealed class AuthService : IAuthService
         if (user.EmailConfirmed)
             throw new InvalidOperationException("Email already confirmed.");
 
-        user.EmailConfirmationToken = GenerateSecureToken();
+        user.EmailConfirmationToken = GenerateToken();
         user.EmailConfirmationTokenExpiry = DateTime.UtcNow.AddHours(24);
         
         await _userManager.UpdateAsync(user);
@@ -174,7 +163,7 @@ public sealed class AuthService : IAuthService
         return Task.FromResult(new AuthResponseDto(tokenString, user.Id, user.Email ?? string.Empty));
     }
 
-    private static string GenerateSecureToken()
+    private static string GenerateToken()
     {
         var randomBytes = new byte[32];
         using var rng = RandomNumberGenerator.Create();

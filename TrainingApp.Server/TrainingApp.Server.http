@@ -1,6 +1,5 @@
 @TrainingApp.Server_HostAddress = http://localhost:5228
 
-GET {{TrainingApp.Server_HostAddress}}/weatherforecast/
-Accept: application/json
+
 
 ###
