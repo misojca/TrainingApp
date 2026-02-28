@@ -250,7 +250,7 @@ namespace TrainingApp.Server.Migrations
                     b.Property<int>("ExerciseType")
                         .HasColumnType("int");
 
-                    b.Property<int>("Fatigue")
+                    b.Property<int?>("Fatigue")
                         .HasColumnType("int");
 
                     b.Property<string>("Notes")

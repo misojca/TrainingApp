@@ -6,7 +6,7 @@ public sealed record CreateTrainingDto(
     int Duration,
     int CaloriesBurned,
     int Difficulty,
-    int Fatigue,
+    int? Fatigue,
     string? Notes
 );
 
@@ -16,7 +16,7 @@ public sealed record UpdateTrainingDto(
     int Duration,
     int CaloriesBurned,
     int Difficulty,
-    int Fatigue,
+    int? Fatigue,
     string? Notes
 );
 
@@ -27,7 +27,7 @@ public sealed record TrainingResponseDto(
     int Duration,
     int CaloriesBurned,
     int Difficulty,
-    int Fatigue,
+    int? Fatigue,
     string? Notes,
     DateTime CreatedAt
 );

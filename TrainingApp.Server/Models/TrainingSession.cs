@@ -30,9 +30,8 @@ public class TrainingSession
     [Range(1, 10)]
     public int Difficulty { get; set; }
 
-    [Required]
     [Range(1, 10)]
-    public int Fatigue { get; set; }
+    public int? Fatigue { get; set; }
 
     public string? Notes { get; set; }
 

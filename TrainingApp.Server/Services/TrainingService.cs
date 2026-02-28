@@ -119,7 +119,9 @@ public sealed class TrainingService : ITrainingService
                     TotalDuration: week.Value.Sum(t => t.Duration),
                     TrainingCount: week.Value.Count,
                     AverageDifficulty: week.Value.Average(t => t.Difficulty),
-                    AverageFatigue: week.Value.Average(t => t.Fatigue)
+                    AverageFatigue: week.Value.Where(t => t.Fatigue.HasValue).Any() 
+                        ? week.Value.Where(t => t.Fatigue.HasValue).Average(t => t.Fatigue.Value)
+                        : 0
                 );
             })
             .ToList();
