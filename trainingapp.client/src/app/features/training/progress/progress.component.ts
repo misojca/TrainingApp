@@ -160,7 +160,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
   styles: [`
     .progress-container {
       min-height: 100vh;
-      background: #ffffff;
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       padding: 40px 20px;
     }
 

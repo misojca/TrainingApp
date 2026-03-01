@@ -59,35 +59,57 @@ import { takeUntil } from 'rxjs/operators';
             <tbody>
               @for (training of trainings; track training.id) {
                 <tr [ngClass]="getTrainingRowClass(training)">
-                  <td>{{ formatDate(training.trainingDate) }}</td>
+                  <td>
+                    @if (isPastTraining(training.trainingDate)) {
+                      <i class="fas fa-check-circle" style="color: #4ECDC4; margin-right: 8px;"></i>
+                    } @else {
+                      <i class="fas fa-clock" style="color: #FFB347; margin-right: 8px;"></i>
+                    }
+                    {{ formatDate(training.trainingDate) }}
+                  </td>
                   <td>
                     <span class="exercise-badge" [class]="getExerciseClass(training.exerciseType)">
+                      <i [class]="getExerciseIcon(training.exerciseType)" style="margin-right: 6px;"></i>
                       {{ getExerciseLabel(training.exerciseType) }}
                     </span>
                   </td>
-                  <td>{{ training.duration }} <span class="unit">min</span></td>
-                  <td>{{ training.caloriesBurned }} <span class="unit">cal</span></td>
+                  <td>
+                    <i class="fas fa-hourglass-end" style="color: #5DADE2; margin-right: 6px;"></i>
+                    {{ training.duration }} <span class="unit">min</span>
+                  </td>
+                  <td>
+                    <i class="fas fa-fire" style="color: #FF6B6B; margin-right: 6px;"></i>
+                    {{ training.caloriesBurned }} <span class="unit">cal</span>
+                  </td>
                   <td>
                     <span class="difficulty-badge" [class]="getDifficultyClass(training.difficulty)">
+                      <i class="fas fa-star" style="margin-right: 4px;"></i>
                       {{ training.difficulty }}/10
                     </span>
                   </td>
                   <td>
                     @if (training.fatigue !== null && training.fatigue !== undefined) {
                       <span class="fatigue-badge" [class]="getFatigueClass(training.fatigue)">
+                        <i class="fas fa-battery-half" style="margin-right: 4px;"></i>
                         {{ training.fatigue }}/10
                       </span>
                     } @else {
-                      <span class="no-data">-</span>
+                      <span class="no-data">
+                        <i class="fas fa-minus-circle" style="color: #ccc; margin-right: 4px;"></i>
+                        -
+                      </span>
                     }
                   </td>
                   <td class="notes-cell">
                     @if (training.notes && training.notes.length > 0) {
                       <span class="notes-preview" [title]="training.notes">
+                        <i class="fas fa-sticky-note" style="color: #FFB347; margin-right: 6px;"></i>
                         {{ training.notes.length > 30 ? training.notes.slice(0, 30) + '...' : training.notes }}
                       </span>
                     } @else {
-                      <span class="no-notes">-</span>
+                      <span class="no-notes">
+                        <i class="fas fa-ban" style="color: #ccc; margin-right: 4px;"></i>
+                      </span>
                     }
                   </td>
                   <td class="actions-cell">
@@ -107,21 +129,21 @@ import { takeUntil } from 'rxjs/operators';
         <div class="summary">
           <div class="summary-card">
             <div class="summary-item">
-              <i class="fas fa-list"></i>
+              <i class="fas fa-dumbbell fa-2x"></i>
               <div>
                 <p class="value">{{ trainings.length }}</p>
                 <p class="label">Trainings</p>
               </div>
             </div>
             <div class="summary-item">
-              <i class="fas fa-hourglass-half"></i>
+              <i class="fas fa-hourglass-end fa-2x"></i>
               <div>
                 <p class="value">{{ getTotalDuration() }}</p>
                 <p class="label">Minutes</p>
               </div>
             </div>
             <div class="summary-item">
-              <i class="fas fa-fire"></i>
+              <i class="fas fa-fire fa-2x"></i>
               <div>
                 <p class="value">{{ getTotalCalories() }}</p>
                 <p class="label">Calories</p>
@@ -451,15 +473,15 @@ import { takeUntil } from 'rxjs/operators';
     }
 
     .summary-item i {
-      font-size: 2rem;
+      font-size: 2.5rem;
       color: #5DADE2;
-      width: 50px;
-      height: 50px;
+      width: 60px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: rgba(93, 173, 226, 0.1);
-      border-radius: 8px;
+      border-radius: 12px;
     }
 
     .summary-item .value {
@@ -651,5 +673,14 @@ export class TrainingListComponent implements OnInit, OnDestroy {
 
   isPastTraining(trainingDate: string): boolean {
     return new Date(trainingDate) < new Date();
+  }
+
+  getExerciseIcon(type: number): string {
+    const icons: Record<number, string> = {
+      1: 'fas fa-person-running',      // Cardio
+      2: 'fas fa-dumbbell',             // Strength
+      3: 'fas fa-spa'                   // Flexibility
+    };
+    return icons[type] || 'fas fa-heartbeat';
   }
 }
