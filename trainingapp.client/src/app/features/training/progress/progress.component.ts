@@ -66,9 +66,13 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
                   </div>
                   <div class="stat">
                     <span class="label">Avg Fatigue:</span>
-                    <span class="value fatigue-{{ getFatigueLevel(week.averageFatigue) }}">
-                      {{ week.averageFatigue | number:'1.1-1' }}/10
-                    </span>
+                    @if (week.averageFatigue !== null && week.averageFatigue !== undefined) {
+                      <span class="value fatigue-{{ getFatigueLevel(week.averageFatigue) }}">
+                        {{ week.averageFatigue | number:'1.1-1' }}/10
+                      </span>
+                    } @else {
+                      <span class="value">-</span>
+                    }
                   </div>
                 </div>
 
@@ -83,7 +87,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
                   <div class="progress-item">
                     <span class="progress-label">Fatigue</span>
                     <div class="progress-bar">
-                      <div class="progress-fill fatigue" [style.width.%]="(week.averageFatigue / 10) * 100"></div>
+                      <div class="progress-fill fatigue" [style.width.%]="(week.averageFatigue !== null && week.averageFatigue !== undefined) ? (week.averageFatigue / 10) * 100 : 0"></div>
                     </div>
                   </div>
                 </div>
@@ -313,11 +317,8 @@ export class ProgressComponent implements OnInit {
         this.years = data.years;
         this.months = data.months;
 
-        // Postavi trenutni mesec/godinu ako su dostupni
         if (this.years.includes(this.selectedYear)) {
-          // Godina je OK, ostavi trenutnu
         } else {
-          // Postavi poslednju dostupnu godinu
           this.selectedYear = this.years[this.years.length - 1] || this.selectedYear;
         }
 
@@ -374,7 +375,8 @@ export class ProgressComponent implements OnInit {
     return 'high';
   }
 
-  getFatigueLevel(fatigue: number): string {
+  getFatigueLevel(fatigue: number | null | undefined): string {
+    if (!fatigue) return 'low';
     if (fatigue <= 3) return 'low';
     if (fatigue <= 6) return 'medium';
     return 'high';

@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
-import { TrainingFormComponent } from './features/training/training-form/training-form.component';
 
 export const routes: Routes = [
   {
@@ -32,12 +31,12 @@ export const routes: Routes = [
   {
     path: 'training/new',
     canActivate: [authGuard],
-    component: TrainingFormComponent
+    loadComponent: () => import('./features/training/training-form/training-form.component').then(m => m.TrainingFormComponent)
   },
   {
     path: 'training/:id/edit',
     canActivate: [authGuard],
-    component: TrainingFormComponent
+    loadComponent: () => import('./features/training/training-form/training-form.component').then(m => m.TrainingFormComponent)
   },
   {
     path: 'progress',

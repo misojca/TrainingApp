@@ -16,7 +16,7 @@ export interface CreateTrainingRequest {
   duration: number;
   caloriesBurned: number;
   difficulty: number; 
-  fatigue: number;
+  fatigue?: number | null;
   notes?: string;
 }
 
@@ -28,7 +28,7 @@ export interface TrainingResponse {
   duration: number;
   caloriesBurned: number;
   difficulty: number;
-  fatigue: number;
+  fatigue: number | null;
   notes?: string;
   createdAt: string;
 }
@@ -40,7 +40,7 @@ export interface WeeklyProgress {
   totalDuration: number;
   trainingCount: number;
   averageDifficulty: number;
-  averageFatigue: number;
+  averageFatigue: number | null;
 }
 
 export interface AvailableDates {

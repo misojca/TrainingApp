@@ -58,9 +58,13 @@ import { takeUntil } from 'rxjs/operators';
                     </span>
                   </td>
                   <td>
-                    <span class="fatigue-badge" [class]="getFatigueClass(training.fatigue)">
-                      {{ training.fatigue }}/10
-                    </span>
+                    @if (training.fatigue !== null && training.fatigue !== undefined) {
+                      <span class="fatigue-badge" [class]="getFatigueClass(training.fatigue)">
+                        {{ training.fatigue }}/10
+                      </span>
+                    } @else {
+                      <span class="no-data">-</span>
+                    }
                   </td>
                   <td class="notes-cell">
                     @if (training.notes && training.notes.length > 0) {
@@ -267,6 +271,11 @@ import { takeUntil } from 'rxjs/operators';
       color: #ccc;
     }
 
+    .no-data {
+      color: #ccc;
+      font-style: italic;
+    }
+
     .actions-cell {
       text-align: center;
       white-space: nowrap;
@@ -446,7 +455,8 @@ export class TrainingListComponent implements OnInit, OnDestroy {
     return 'difficulty-high';
   }
 
-  getFatigueClass(fatigue: number): string {
+  getFatigueClass(fatigue: number | null | undefined): string {
+    if (!fatigue) return '';
     if (fatigue <= 3) return 'fatigue-low';
     if (fatigue <= 6) return 'fatigue-medium';
     return 'fatigue-high';

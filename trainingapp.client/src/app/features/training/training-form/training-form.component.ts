@@ -124,7 +124,11 @@ import { takeUntil } from 'rxjs/operators';
           <div class="form-group slider-group">
             <label for="fatigue">
               Fatigue Level
-              <span class="slider-value">{{ trainingForm.get('fatigue')?.value || 5 }} / 10</span>
+              @if (trainingForm.get('fatigue')?.value !== null && trainingForm.get('fatigue')?.value !== undefined) {
+                <span class="slider-value">{{ trainingForm.get('fatigue')?.value }} / 10</span>
+              } @else {
+                <span class="slider-value">- / 10</span>
+              }
               @if (isFutureTraining()) {
                 <span class="disabled-note">(Not applicable for future trainings)</span>
               }
@@ -431,7 +435,7 @@ export class TrainingFormComponent implements OnInit, OnDestroy {
     const fatigueControl = this.trainingForm.get('fatigue');
     if (this.isFutureTraining()) {
       fatigueControl?.disable({ emitEvent: false });
-      fatigueControl?.setValue(5, { emitEvent: false });
+      fatigueControl?.setValue(null, { emitEvent: false });
     } else {
       fatigueControl?.enable({ emitEvent: false });
     }
@@ -444,7 +448,7 @@ export class TrainingFormComponent implements OnInit, OnDestroy {
       duration: ['', [Validators.required, Validators.min(1), Validators.max(600)]],
       caloriesBurned: ['', [Validators.required, Validators.min(0), Validators.max(5000)]],
       difficulty: [5, [Validators.required, Validators.min(1), Validators.max(10)]],
-      fatigue: [5, [Validators.required, Validators.min(1), Validators.max(10)]],
+      fatigue: [null, [Validators.min(1), Validators.max(10)]],
       notes: ['']
     });
   }
@@ -472,13 +476,13 @@ export class TrainingFormComponent implements OnInit, OnDestroy {
   }
 
   onSubmit(): void {
-    if (!this.trainingForm.valid && this.trainingForm.get('fatigue')?.enabled) {
+    if (!this.trainingForm.valid && !this.isFutureTraining()) {
       return;
     }
 
-    // Validuj sve osim fatigue ako je disabled
+    // Validuj sve osim fatigue ako je u budućnosti
     const controlsToValidate = Object.keys(this.trainingForm.controls).filter(
-      key => key !== 'fatigue' || this.trainingForm.get('fatigue')?.enabled
+      key => key !== 'fatigue' || !this.isFutureTraining()
     );
 
     const isFormValid = controlsToValidate.every(key => {
@@ -496,8 +500,8 @@ export class TrainingFormComponent implements OnInit, OnDestroy {
     const formValue = this.trainingForm.getRawValue(); // Koristi getRawValue za disabled kontrole
     const trainingDate = new Date(formValue.trainingDate);
 
-    // Ako je trening u budućnosti, postavi fatigue na default
-    const fatigueValue = trainingDate > new Date() ? 5 : parseInt(formValue.fatigue);
+    // Ako je trening u budućnosti, postavi fatigue na null
+    const fatigueValue = trainingDate > new Date() ? null : parseInt(formValue.fatigue);
 
     const request: CreateTrainingRequest = {
       trainingDate: trainingDate.toISOString(),
