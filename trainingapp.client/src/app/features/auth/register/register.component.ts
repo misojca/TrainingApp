@@ -11,91 +11,137 @@ import { AuthService } from '../../../core/services/auth.service';
   template: `
     <div class="register-container">
       <div class="register-card">
-        <h2>Register</h2>
-        
+        <div class="register-header">
+          <i class="fas fa-user-plus"></i>
+          <h2>Create Account</h2>
+          <p>Join us and start tracking your fitness</p>
+        </div>
+
         @if (errorMessage) {
-          <div class="alert alert-danger">{{ errorMessage }}</div>
+          <div class="alert alert-danger">
+            <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+          </div>
         }
 
         @if (successMessage) {
-          <div class="alert alert-success">{{ successMessage }}</div>
+          <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i> {{ successMessage }}
+          </div>
         }
 
         <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
           <div class="form-group">
-            <label for="email">Email</label>
+            <label for="email">
+              <i class="fas fa-envelope"></i> Email Address
+            </label>
             <input 
               type="email" 
               id="email" 
               formControlName="email" 
               class="form-control"
+              placeholder="your.email@example.com"
               [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
             @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
-              <div class="invalid-feedback">Valid email is required</div>
-            }
-          </div>
-
-          <div class="form-group">
-            <label for="password">Password</label>
-            <input 
-              type="password" 
-              id="password" 
-              formControlName="password" 
-              class="form-control"
-              [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
-            @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
               <div class="invalid-feedback">
-                Password must be at least 8 characters
+                <i class="fas fa-times-circle"></i> Valid email is required
               </div>
             }
           </div>
 
           <div class="form-group">
-            <label for="confirmPassword">Confirm Password</label>
+            <label for="password">
+              <i class="fas fa-lock"></i> Password
+            </label>
+            <input 
+              type="password" 
+              id="password" 
+              formControlName="password" 
+              class="form-control"
+              placeholder="At least 8 characters"
+              [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+              <div class="invalid-feedback">
+                <i class="fas fa-times-circle"></i> Password must be at least 8 characters
+              </div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">
+              <i class="fas fa-lock"></i> Confirm Password
+            </label>
             <input 
               type="password" 
               id="confirmPassword" 
               formControlName="confirmPassword" 
               class="form-control"
+              placeholder="Repeat your password"
               [class.is-invalid]="registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched">
             @if (registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched) {
-              <div class="invalid-feedback">Passwords do not match</div>
+              <div class="invalid-feedback">
+                <i class="fas fa-times-circle"></i> Passwords do not match
+              </div>
             }
           </div>
 
           <button type="submit" [disabled]="registerForm.invalid || isLoading" class="btn btn-primary">
-            {{ isLoading ? 'Loading...' : 'Register' }}
+            <i class="fas fa-user-plus"></i>
+            {{ isLoading ? 'Creating Account...' : 'Create Account' }}
           </button>
         </form>
 
         <div class="auth-footer">
-          <p>Already have an account? <a routerLink="/login">Login</a></p>
+          <p>Already have an account? <a routerLink="/login">Sign in</a></p>
         </div>
       </div>
     </div>
   `,
   styles: [`
+    * {
+      box-sizing: border-box;
+    }
+
     .register-container {
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 80vh;
       padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     }
 
     .register-card {
       background: white;
       padding: 40px;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
+    }
+
+    .register-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .register-header i {
+      font-size: 3rem;
+      color: #667eea;
+      margin-bottom: 10px;
     }
 
     h2 {
       text-align: center;
-      margin-bottom: 30px;
+      margin: 10px 0;
       color: #333;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .register-header p {
+      color: #666;
+      font-size: 0.95rem;
+      margin: 0;
     }
 
     .form-group {
@@ -104,80 +150,160 @@ import { AuthService } from '../../../core/services/auth.service';
 
     label {
       display: block;
-      margin-bottom: 5px;
-      color: #555;
-      font-weight: 500;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    label i {
+      margin-right: 6px;
+      color: #667eea;
     }
 
     .form-control {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      font-size: 14px;
+      padding: 12px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
     }
 
     .form-control.is-invalid {
-      border-color: #dc3545;
+      border-color: #FF6B6B;
+      background-color: rgba(255, 107, 107, 0.05);
+    }
+
+    .form-control.is-invalid:focus {
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
     }
 
     .invalid-feedback {
-      color: #dc3545;
-      font-size: 12px;
-      margin-top: 5px;
+      color: #FF6B6B;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .invalid-feedback i {
+      font-size: 0.8rem;
     }
 
     .btn {
       width: 100%;
-      padding: 12px;
-      background-color: #007bff;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       color: white;
       border: none;
-      border-radius: 4px;
-      font-size: 16px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
     }
 
     .btn:hover:not(:disabled) {
-      background-color: #0056b3;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.7;
       cursor: not-allowed;
     }
 
+    .btn i {
+      font-size: 1.1rem;
+    }
+
     .alert {
-      padding: 12px;
+      padding: 14px 16px;
       margin-bottom: 20px;
-      border-radius: 4px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .alert-danger {
-      background-color: #f8d7da;
-      color: #721c24;
-      border: 1px solid #f5c6cb;
+      background-color: #FFE5E5;
+      color: #C92A2A;
+      border: 1px solid #FF6B6B;
     }
 
     .alert-success {
-      background-color: #d4edda;
-      color: #155724;
-      border: 1px solid #c3e6cb;
+      background-color: #E7F5E7;
+      color: #2B8A2B;
+      border: 1px solid #4ECDC4;
+    }
+
+    .alert i {
+      font-size: 1.1rem;
+      flex-shrink: 0;
     }
 
     .auth-footer {
       text-align: center;
-      margin-top: 20px;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .auth-footer p {
+      color: #666;
+      font-size: 0.95rem;
+      margin: 0;
     }
 
     .auth-footer a {
-      color: #007bff;
+      color: #667eea;
       text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
     }
 
     .auth-footer a:hover {
+      color: #764ba2;
       text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .register-card {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .register-header i {
+        font-size: 2.5rem;
+      }
+
+      .btn {
+        padding: 11px 14px;
+        font-size: 0.95rem;
+      }
     }
   `]
 })

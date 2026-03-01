@@ -11,17 +11,30 @@ import { AuthService } from './core/services/auth.service';
     <div class="app-container">
       <nav class="navbar">
         <div class="navbar-brand">
-          <a routerLink="/home">💪 Training Tracker</a>
+          <a routerLink="/home">
+            <i class="fas fa-dumbbell"></i>
+            <span>Training Tracker</span>
+          </a>
         </div>
 
         <div class="navbar-menu">
           @if (!(authService.isAuthenticated())) {
-            <a routerLink="/login" class="nav-link">Login</a>
-            <a routerLink="/register" class="nav-link">Register</a>
+            <a routerLink="/login" class="nav-link">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a routerLink="/register" class="nav-link">
+              <i class="fas fa-user-plus"></i> Register
+            </a>
           } @else {
-            <a routerLink="/trainings" class="nav-link">My Trainings</a>
-            <a routerLink="/progress" class="nav-link">Progress</a>
-            <button (click)="logout()" class="btn-logout">Logout</button>
+            <a routerLink="/trainings" class="nav-link">
+              <i class="fas fa-list"></i> My Trainings
+            </a>
+            <a routerLink="/progress" class="nav-link">
+              <i class="fas fa-chart-line"></i> Progress
+            </a>
+            <button (click)="logout()" class="btn-logout">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
           }
         </div>
       </nav>

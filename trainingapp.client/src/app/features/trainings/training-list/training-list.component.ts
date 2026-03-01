@@ -13,32 +13,47 @@ import { takeUntil } from 'rxjs/operators';
   imports: [CommonModule, RouterLink],
   template: `
     <div class="training-container">
-      <div class="header">
-        <h1>My Trainings</h1>
-        <a routerLink="/training/new" class="btn btn-primary">+ New Training</a>
+      <div class="header-section">
+        <div class="header">
+          <div class="header-content">
+            <i class="fas fa-dumbbell"></i>
+            <div>
+              <h1>My Trainings</h1>
+              <p>Track your fitness progress</p>
+            </div>
+          </div>
+          <a routerLink="/training/new" class="btn btn-primary">
+            <i class="fas fa-plus-circle"></i> Log New Training
+          </a>
+        </div>
       </div>
-      
+
       @if (isLoading) {
-        <div class="loading">Loading trainings...</div>
+        <div class="loading">
+          <i class="fas fa-spinner fa-spin"></i> Loading trainings...
+        </div>
       } @else if (trainings.length === 0) {
         <div class="empty-state">
+          <i class="fas fa-inbox"></i>
           <h3>No trainings logged yet</h3>
-          <p>Start tracking your fitness journey!</p>
-          <a routerLink="/training/new" class="btn btn-primary">Log Your First Training</a>
+          <p>Start tracking your fitness journey today!</p>
+          <a routerLink="/training/new" class="btn btn-primary">
+            <i class="fas fa-plus-circle"></i> Log Your First Training
+          </a>
         </div>
       } @else {
         <div class="trainings-table">
           <table>
             <thead>
               <tr>
-                <th>Date & Time</th>
-                <th>Exercise Type</th>
-                <th>Duration</th>
-                <th>Calories</th>
-                <th>Difficulty</th>
-                <th>Fatigue</th>
-                <th>Notes</th>
-                <th>Actions</th>
+                <th><i class="fas fa-calendar"></i> Date & Time</th>
+                <th><i class="fas fa-heartbeat"></i> Type</th>
+                <th><i class="fas fa-hourglass-half"></i> Duration</th>
+                <th><i class="fas fa-fire"></i> Calories</th>
+                <th><i class="fas fa-dumbbell"></i> Difficulty</th>
+                <th><i class="fas fa-tired"></i> Fatigue</th>
+                <th><i class="fas fa-sticky-note"></i> Notes</th>
+                <th><i class="fas fa-tools"></i> Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -50,8 +65,8 @@ import { takeUntil } from 'rxjs/operators';
                       {{ getExerciseLabel(training.exerciseType) }}
                     </span>
                   </td>
-                  <td>{{ training.duration }} min</td>
-                  <td>{{ training.caloriesBurned }} cal</td>
+                  <td>{{ training.duration }} <span class="unit">min</span></td>
+                  <td>{{ training.caloriesBurned }} <span class="unit">cal</span></td>
                   <td>
                     <span class="difficulty-badge" [class]="getDifficultyClass(training.difficulty)">
                       {{ training.difficulty }}/10
@@ -77,10 +92,10 @@ import { takeUntil } from 'rxjs/operators';
                   </td>
                   <td class="actions-cell">
                     <a [routerLink]="['/training', training.id, 'edit']" class="btn-icon edit-btn" title="Edit">
-                      ✎
+                      <i class="fas fa-edit"></i>
                     </a>
                     <button (click)="deleteTraining(training.id)" class="btn-icon delete-btn" title="Delete">
-                      🗑️
+                      <i class="fas fa-trash-alt"></i>
                     </button>
                   </td>
                 </tr>
@@ -91,92 +106,167 @@ import { takeUntil } from 'rxjs/operators';
 
         <div class="summary">
           <div class="summary-card">
-            <h3>Summary</h3>
-            <p><strong>{{ trainings.length }}</strong> trainings logged</p>
-            <p><strong>{{ getTotalDuration() }}</strong> minutes total</p>
-            <p><strong>{{ getTotalCalories() }}</strong> calories burned</p>
+            <div class="summary-item">
+              <i class="fas fa-list"></i>
+              <div>
+                <p class="value">{{ trainings.length }}</p>
+                <p class="label">Trainings</p>
+              </div>
+            </div>
+            <div class="summary-item">
+              <i class="fas fa-hourglass-half"></i>
+              <div>
+                <p class="value">{{ getTotalDuration() }}</p>
+                <p class="label">Minutes</p>
+              </div>
+            </div>
+            <div class="summary-item">
+              <i class="fas fa-fire"></i>
+              <div>
+                <p class="value">{{ getTotalCalories() }}</p>
+                <p class="label">Calories</p>
+              </div>
+            </div>
           </div>
         </div>
       }
 
       @if (errorMessage) {
-        <div class="alert alert-danger">{{ errorMessage }}</div>
+        <div class="alert alert-danger">
+          <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+        </div>
       }
     </div>
   `,
   styles: [`
+    * {
+      box-sizing: border-box;
+    }
+
     .training-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
+      min-height: 100vh;
+      padding: 0;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .header-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .header {
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 30px;
       gap: 20px;
     }
 
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: white;
+    }
+
+    .header-content i {
+      font-size: 2.5rem;
+    }
+
     .header h1 {
-      color: #333;
+      color: white;
       margin: 0;
       font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .header p {
+      color: rgba(255, 255, 255, 0.9);
+      margin: 5px 0 0 0;
+      font-size: 0.95rem;
     }
 
     .btn {
-      padding: 10px 20px;
+      padding: 12px 24px;
       border: none;
-      border-radius: 4px;
+      border-radius: 8px;
       text-decoration: none;
       cursor: pointer;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       text-align: center;
-      transition: background-color 0.3s;
+      transition: all 0.3s ease;
+      font-weight: 600;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .btn-primary {
-      background-color: #007bff;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       color: white;
     }
 
     .btn-primary:hover {
-      background-color: #0056b3;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
     }
 
     .loading {
       text-align: center;
-      padding: 40px;
-      color: #666;
+      padding: 60px 20px;
+      color: white;
       font-size: 1.1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .loading i {
+      margin-right: 10px;
+      font-size: 2rem;
     }
 
     .empty-state {
       text-align: center;
-      padding: 60px 20px;
-      background: #f9f9f9;
-      border-radius: 8px;
-      border: 2px dashed #ddd;
+      padding: 80px 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      margin: 40px 20px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      color: #667eea;
+      margin-bottom: 20px;
     }
 
     .empty-state h3 {
       color: #333;
-      margin-bottom: 10px;
+      margin: 20px 0 10px 0;
+      font-size: 1.5rem;
     }
 
     .empty-state p {
       color: #666;
-      margin-bottom: 20px;
+      margin: 0 0 30px 0;
+      font-size: 0.95rem;
     }
 
     .trainings-table {
       background: white;
-      border-radius: 8px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      margin-bottom: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      margin: 40px 20px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     table {
@@ -186,79 +276,102 @@ import { takeUntil } from 'rxjs/operators';
     }
 
     thead {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-bottom: 2px solid #dee2e6;
+    }
+
+    th {
+      padding: 16px 12px;
+      text-align: left;
+      color: #333;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    th i {
+      margin-right: 6px;
+      color: #667eea;
+    }
+
+    td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #dee2e6;
+      color: #333;
+    }
+
+    tbody tr:hover {
       background-color: #f8f9fa;
     }
 
-    th, td {
-      padding: 12px 8px;
-      text-align: left;
-      border-bottom: 1px solid #dee2e6;
-    }
-
     .row-past-training {
-      background-color: #ffebee;
+      background-color: #fff5f5;
     }
 
     .row-past-training:hover {
-      background-color: #ffcdd2;
+      background-color: #ffe8e8;
     }
 
     .row-future-training {
-      background-color: #e8f5e9;
+      background-color: #f5fff5;
     }
 
     .row-future-training:hover {
-      background-color: #c8e6c9;
+      background-color: #e8ffe8;
+    }
+
+    .unit {
+      font-size: 0.85rem;
+      color: #999;
     }
 
     .exercise-badge {
-      padding: 4px 12px;
-      border-radius: 12px;
+      padding: 6px 14px;
+      border-radius: 20px;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       color: white;
       display: inline-block;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
     }
 
     .exercise-cardio {
-      background-color: #28a745;
+      background: linear-gradient(135deg, #FF6B6B, #FF8E72);
     }
 
     .exercise-strength {
-      background-color: #dc3545;
+      background: linear-gradient(135deg, #FF8A65, #FF7043);
     }
 
     .exercise-flexibility {
-      background-color: #ffc107;
-      color: #333;
+      background: linear-gradient(135deg, #FFB347, #FFA07A);
     }
 
     .difficulty-badge, .fatigue-badge {
-      padding: 4px 8px;
-      border-radius: 4px;
+      padding: 6px 10px;
+      border-radius: 6px;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       color: white;
       display: inline-block;
       text-align: center;
-      min-width: 50px;
+      min-width: 55px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
 
     .difficulty-low, .fatigue-low {
-      background-color: #28a745;
+      background: linear-gradient(135deg, #4ECDC4, #44A08D);
     }
 
     .difficulty-medium, .fatigue-medium {
-      background-color: #ffc107;
-      color: #333;
+      background: linear-gradient(135deg, #FFB347, #FFA07A);
     }
 
     .difficulty-high, .fatigue-high {
-      background-color: #dc3545;
+      background: linear-gradient(135deg, #FF6B6B, #FF8E72);
     }
 
     .notes-cell {
-      max-width: 150px;
+      max-width: 200px;
     }
 
     .notes-preview {
@@ -285,59 +398,104 @@ import { takeUntil } from 'rxjs/operators';
       background: none;
       border: none;
       cursor: pointer;
-      font-size: 1.2rem;
-      padding: 4px 8px;
-      margin: 0 2px;
-      transition: opacity 0.3s;
+      font-size: 1.1rem;
+      padding: 6px 10px;
+      margin: 0 4px;
+      transition: all 0.3s ease;
+      border-radius: 6px;
     }
 
     .edit-btn {
-      color: #007bff;
+      color: #667eea;
+    }
+
+    .edit-btn:hover {
+      background-color: rgba(102, 126, 234, 0.1);
+      color: #764ba2;
     }
 
     .delete-btn {
-      color: #dc3545;
+      color: #FF6B6B;
     }
 
-    .btn-icon:hover {
-      opacity: 0.7;
+    .delete-btn:hover {
+      background-color: rgba(255, 107, 107, 0.1);
+      color: #C92A2A;
     }
 
     .summary {
       display: flex;
       justify-content: center;
-      margin-top: 30px;
+      margin: 40px 20px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .summary-card {
       background: white;
-      padding: 20px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 30px;
+      width: 100%;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: left;
+    }
+
+    .summary-item i {
+      font-size: 2rem;
+      color: #667eea;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(102, 126, 234, 0.1);
       border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      text-align: center;
-      min-width: 250px;
     }
 
-    .summary-card h3 {
-      color: #007bff;
-      margin-bottom: 15px;
-    }
-
-    .summary-card p {
-      margin: 8px 0;
+    .summary-item .value {
+      font-size: 1.6rem;
+      font-weight: 700;
       color: #333;
+      margin: 0;
+    }
+
+    .summary-item .label {
+      font-size: 0.85rem;
+      color: #666;
+      margin: 0;
     }
 
     .alert {
-      margin-top: 20px;
-      padding: 12px 16px;
-      border-radius: 4px;
+      margin: 20px;
+      padding: 16px 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .alert-danger {
-      background-color: #f8d7da;
-      color: #721c24;
-      border: 1px solid #f5c6cb;
+      background-color: #FFE5E5;
+      color: #C92A2A;
+      border: 1px solid #FF6B6B;
+    }
+
+    .alert i {
+      font-size: 1.2rem;
+      flex-shrink: 0;
     }
 
     @media (max-width: 768px) {
@@ -346,8 +504,13 @@ import { takeUntil } from 'rxjs/operators';
         align-items: stretch;
       }
 
+      .header-content {
+        margin-bottom: 15px;
+      }
+
       .btn-primary {
         width: 100%;
+        justify-content: center;
       }
 
       table {
@@ -355,11 +518,16 @@ import { takeUntil } from 'rxjs/operators';
       }
 
       th, td {
-        padding: 8px 4px;
+        padding: 10px 6px;
       }
 
-      .notes-cell {
-        display: none;
+      .summary-card {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .trainings-table {
+        margin: 20px 10px;
       }
     }
   `]

@@ -14,16 +14,23 @@ import { takeUntil } from 'rxjs/operators';
   template: `
     <div class="form-container">
       <div class="form-card">
-        <h2>{{ isEdit ? 'Edit Training' : 'Log New Training' }}</h2>
-        
+        <div class="form-header">
+          <i class="fas fa-plus-circle"></i>
+          <h2>{{ isEdit ? 'Edit Training' : 'Log New Training' }}</h2>
+        </div>
+
         @if (errorMessage) {
-          <div class="alert alert-danger">{{ errorMessage }}</div>
+          <div class="alert alert-danger">
+            <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+          </div>
         }
 
         <form [formGroup]="trainingForm" (ngSubmit)="onSubmit()">
           <!-- Date and Time -->
           <div class="form-group">
-            <label for="trainingDate">Date & Time</label>
+            <label for="trainingDate">
+              <i class="fas fa-calendar-alt"></i> Date & Time
+            </label>
             <input
               type="datetime-local"
               id="trainingDate"
@@ -32,13 +39,17 @@ import { takeUntil } from 'rxjs/operators';
               required
             />
             @if (trainingForm.get('trainingDate')?.hasError('required')) {
-              <small class="error">Date and time are required</small>
+              <small class="error">
+                <i class="fas fa-times-circle"></i> Date and time are required
+              </small>
             }
           </div>
 
           <!-- Exercise Type -->
           <div class="form-group">
-            <label for="exerciseType">Exercise Type</label>
+            <label for="exerciseType">
+              <i class="fas fa-heartbeat"></i> Exercise Type
+            </label>
             <select
               id="exerciseType"
               formControlName="exerciseType"
@@ -51,14 +62,16 @@ import { takeUntil } from 'rxjs/operators';
               }
             </select>
             @if (trainingForm.get('exerciseType')?.hasError('required')) {
-              <small class="error">Exercise type is required</small>
+              <small class="error">
+                <i class="fas fa-times-circle"></i> Exercise type is required
+              </small>
             }
           </div>
 
           <!-- Duration -->
           <div class="form-group">
             <label for="duration">
-              Duration (minutes)
+              <i class="fas fa-hourglass-half"></i> Duration (minutes)
               <span class="value">{{ trainingForm.get('duration')?.value || 0 }}</span>
             </label>
             <input
@@ -71,17 +84,21 @@ import { takeUntil } from 'rxjs/operators';
               required
             />
             @if (trainingForm.get('duration')?.hasError('required')) {
-              <small class="error">Duration is required</small>
+              <small class="error">
+                <i class="fas fa-times-circle"></i> Duration is required
+              </small>
             }
             @if (trainingForm.get('duration')?.hasError('min')) {
-              <small class="error">Duration must be at least 1 minute</small>
+              <small class="error">
+                <i class="fas fa-times-circle"></i> Duration must be at least 1 minute
+              </small>
             }
           </div>
 
           <!-- Calories Burned -->
           <div class="form-group">
             <label for="caloriesBurned">
-              Calories Burned
+              <i class="fas fa-fire"></i> Calories Burned
               <span class="value">{{ trainingForm.get('caloriesBurned')?.value || 0 }}</span>
             </label>
             <input
@@ -94,14 +111,16 @@ import { takeUntil } from 'rxjs/operators';
               required
             />
             @if (trainingForm.get('caloriesBurned')?.hasError('required')) {
-              <small class="error">Calories burned is required</small>
+              <small class="error">
+                <i class="fas fa-times-circle"></i> Calories burned is required
+              </small>
             }
           </div>
 
           <!-- Difficulty Level (Slider) -->
           <div class="form-group slider-group">
             <label for="difficulty">
-              Training Difficulty
+              <i class="fas fa-dumbbell"></i> Training Difficulty
               <span class="slider-value">{{ trainingForm.get('difficulty')?.value || 5 }} / 10</span>
             </label>
             <input
@@ -123,14 +142,16 @@ import { takeUntil } from 'rxjs/operators';
           <!-- Fatigue Level (Slider) -->
           <div class="form-group slider-group">
             <label for="fatigue">
-              Fatigue Level
+              <i class="fas fa-tired"></i> Fatigue Level
               @if (trainingForm.get('fatigue')?.value !== null && trainingForm.get('fatigue')?.value !== undefined) {
                 <span class="slider-value">{{ trainingForm.get('fatigue')?.value }} / 10</span>
               } @else {
                 <span class="slider-value">- / 10</span>
               }
               @if (isFutureTraining()) {
-                <span class="disabled-note">(Not applicable for future trainings)</span>
+                <span class="disabled-note">
+                  <i class="fas fa-info-circle"></i> Not applicable for future trainings
+                </span>
               }
             </label>
             <input
@@ -152,7 +173,9 @@ import { takeUntil } from 'rxjs/operators';
 
           <!-- Notes -->
           <div class="form-group">
-            <label for="notes">Notes (Optional)</label>
+            <label for="notes">
+              <i class="fas fa-sticky-note"></i> Notes (Optional)
+            </label>
             <textarea
               id="notes"
               formControlName="notes"
@@ -169,53 +192,87 @@ import { takeUntil } from 'rxjs/operators';
               class="btn btn-primary"
               [disabled]="!trainingForm.valid || isSubmitting"
             >
+              <i class="fas fa-save"></i>
               @if (isSubmitting) {
                 <span>Saving...</span>
               } @else {
                 <span>{{ isEdit ? 'Update Training' : 'Log Training' }}</span>
               }
             </button>
-            <a routerLink="/trainings" class="btn btn-secondary">Cancel</a>
+            <a routerLink="/trainings" class="btn btn-secondary">
+              <i class="fas fa-times"></i> Cancel
+            </a>
           </div>
         </form>
       </div>
     </div>
   `,
   styles: [`
+    * {
+      box-sizing: border-box;
+    }
+
+    :host {
+      box-sizing: border-box;
+    }
+
     .form-container {
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 80vh;
       padding: 20px;
-      background-color: #f5f5f5;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     }
 
     .form-card {
       background: white;
       padding: 40px;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
       width: 100%;
       max-width: 600px;
     }
 
-    h2 {
+    .form-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
       margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .form-header i {
+      font-size: 2.5rem;
+      color: #667eea;
+    }
+
+    h2 {
+      margin: 0;
       color: #333;
       font-size: 1.8rem;
+      font-weight: 700;
     }
 
     .alert {
-      padding: 12px 16px;
+      padding: 14px 16px;
       margin-bottom: 20px;
-      border-radius: 4px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .alert-danger {
-      background-color: #f8d7da;
-      color: #721c24;
-      border: 1px solid #f5c6cb;
+      background-color: #FFE5E5;
+      color: #C92A2A;
+      border: 1px solid #FF6B6B;
+    }
+
+    .alert i {
+      font-size: 1.1rem;
+      flex-shrink: 0;
     }
 
     .form-group {
@@ -226,45 +283,64 @@ import { takeUntil } from 'rxjs/operators';
       display: block;
       margin-bottom: 8px;
       color: #333;
-      font-weight: 500;
+      font-weight: 600;
       font-size: 0.95rem;
+    }
+
+    label i {
+      margin-right: 6px;
+      color: #667eea;
     }
 
     .value {
       float: right;
-      color: #007bff;
+      color: #667eea;
       font-weight: bold;
     }
 
     .form-control {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
+      padding: 12px 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
       font-size: 1rem;
       font-family: inherit;
-      transition: border-color 0.3s;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
     }
 
     .form-control:focus {
       outline: none;
-      border-color: #007bff;
-      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
     }
 
     .error {
-      display: block;
-      color: #dc3545;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #FF6B6B;
       font-size: 0.85rem;
-      margin-top: 4px;
+      margin-top: 6px;
+    }
+
+    .error i {
+      font-size: 0.8rem;
+      flex-shrink: 0;
     }
 
     .disabled-note {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       color: #ff9800;
       font-size: 0.85rem;
       font-weight: normal;
-      margin-top: 4px;
+      margin-top: 6px;
+    }
+
+    .disabled-note i {
+      font-size: 0.8rem;
     }
 
     .slider-group {
@@ -273,12 +349,14 @@ import { takeUntil } from 'rxjs/operators';
 
     .slider {
       width: 100%;
-      height: 6px;
-      border-radius: 3px;
-      background: linear-gradient(to right, #28a745, #ffc107, #dc3545);
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(to right, #4ECDC4 0%, #FFB347 50%, #FF6B6B 100%);
       outline: none;
       -webkit-appearance: none;
       appearance: none;
+      margin-top: 10px;
+      box-sizing: border-box;
     }
 
     .slider:disabled {
@@ -290,29 +368,42 @@ import { takeUntil } from 'rxjs/operators';
     .slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: #007bff;
+      background: #667eea;
       cursor: pointer;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+      border: 2px solid white;
+      transition: all 0.2s ease;
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 8px rgba(102, 126, 234, 0.6);
     }
 
     .slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: #007bff;
+      background: #667eea;
       cursor: pointer;
-      border: none;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      border: 2px solid white;
+      box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .slider::-moz-range-thumb:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 8px rgba(102, 126, 234, 0.6);
     }
 
     .slider-value {
       float: right;
-      color: #007bff;
+      color: #667eea;
       font-weight: bold;
-      font-size: 1.1rem;
+      font-size: 1rem;
     }
 
     .slider-labels {
@@ -320,11 +411,12 @@ import { takeUntil } from 'rxjs/operators';
       justify-content: space-between;
       margin-top: 6px;
       font-size: 0.8rem;
-      color: #666;
+      color: #999;
     }
 
     textarea {
       resize: vertical;
+      box-sizing: border-box;
     }
 
     .form-buttons {
@@ -335,41 +427,55 @@ import { takeUntil } from 'rxjs/operators';
     }
 
     .btn {
-      padding: 10px 20px;
+      padding: 12px 24px;
       border: none;
-      border-radius: 4px;
+      border-radius: 8px;
       font-size: 1rem;
       cursor: pointer;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       text-align: center;
-      transition: background-color 0.3s;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn i {
+      font-size: 1.1rem;
     }
 
     .btn-primary {
-      background-color: #007bff;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       color: white;
       flex: 1;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background-color: #0056b3;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
     }
 
     .btn-primary:disabled {
-      background-color: #6c757d;
+      background: #ccc;
       cursor: not-allowed;
       opacity: 0.6;
     }
 
     .btn-secondary {
-      background-color: #6c757d;
-      color: white;
+      background-color: #f0f0f0;
+      color: #333;
       min-width: 100px;
     }
 
     .btn-secondary:hover {
-      background-color: #545b62;
+      background-color: #e0e0e0;
+      transform: translateY(-2px);
     }
 
     @media (max-width: 600px) {
@@ -377,12 +483,31 @@ import { takeUntil } from 'rxjs/operators';
         padding: 20px;
       }
 
+      .form-header {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .form-header i {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
       .form-buttons {
         flex-direction: column;
       }
 
-      .btn-secondary {
+      .btn {
         width: 100%;
+        justify-content: center;
+      }
+
+      .btn-secondary {
+        min-width: auto;
       }
     }
   `]
@@ -418,7 +543,6 @@ export class TrainingFormComponent implements OnInit, OnDestroy {
       }
     });
 
-    // Osluškuj promene na trainingDate i onemogući/omogući fatigue
     this.trainingForm.get('trainingDate')?.valueChanges
       .pipe(takeUntil(this.destroy$))
       .subscribe(() => {
@@ -465,7 +589,6 @@ export class TrainingFormComponent implements OnInit, OnDestroy {
           fatigue: training.fatigue,
           notes: training.notes
         });
-        // Ažuriraj stanje fatigue nakon učitavanja
         this.updateFatigueState();
       },
       error: (error) => {
@@ -480,7 +603,6 @@ export class TrainingFormComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // Validuj sve osim fatigue ako je u budućnosti
     const controlsToValidate = Object.keys(this.trainingForm.controls).filter(
       key => key !== 'fatigue' || !this.isFutureTraining()
     );
@@ -497,10 +619,9 @@ export class TrainingFormComponent implements OnInit, OnDestroy {
     this.isSubmitting = true;
     this.errorMessage = '';
 
-    const formValue = this.trainingForm.getRawValue(); // Koristi getRawValue za disabled kontrole
+    const formValue = this.trainingForm.getRawValue(); 
     const trainingDate = new Date(formValue.trainingDate);
 
-    // Ako je trening u budućnosti, postavi fatigue na null
     const fatigueValue = trainingDate > new Date() ? null : parseInt(formValue.fatigue);
 
     const request: CreateTrainingRequest = {
