@@ -107,7 +107,7 @@ import { AuthService } from '../../../core/services/auth.service';
       align-items: center;
       min-height: 80vh;
       padding: 20px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
     }
 
     .register-card {
@@ -126,7 +126,7 @@ import { AuthService } from '../../../core/services/auth.service';
 
     .register-header i {
       font-size: 3rem;
-      color: #667eea;
+      color: #5DADE2;
       margin-bottom: 10px;
     }
 
@@ -158,7 +158,7 @@ import { AuthService } from '../../../core/services/auth.service';
 
     label i {
       margin-right: 6px;
-      color: #667eea;
+      color: #5DADE2;
     }
 
     .form-control {
@@ -173,8 +173,8 @@ import { AuthService } from '../../../core/services/auth.service';
 
     .form-control:focus {
       outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      border-color: #5DADE2;
+      box-shadow: 0 0 0 3px rgba(93, 173, 226, 0.1);
     }
 
     .form-control.is-invalid {
@@ -202,7 +202,7 @@ import { AuthService } from '../../../core/services/auth.service';
     .btn {
       width: 100%;
       padding: 12px 16px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       color: white;
       border: none;
       border-radius: 8px;
@@ -215,12 +215,12 @@ import { AuthService } from '../../../core/services/auth.service';
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      box-shadow: 0 4px 12px rgba(93, 173, 226, 0.3);
     }
 
     .btn:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 6px 16px rgba(93, 173, 226, 0.4);
     }
 
     .btn:active:not(:disabled) {
@@ -276,14 +276,14 @@ import { AuthService } from '../../../core/services/auth.service';
     }
 
     .auth-footer a {
-      color: #667eea;
+      color: #5DADE2;
       text-decoration: none;
       font-weight: 600;
       transition: all 0.3s ease;
     }
 
     .auth-footer a:hover {
-      color: #764ba2;
+      color: #2E86C1;
       text-decoration: underline;
     }
 

@@ -87,7 +87,7 @@ import { AuthService } from '../../core/services/auth.service';
       margin: 60px auto;
       text-align: center;
       padding: 40px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       border-radius: 12px;
       color: white;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -107,7 +107,7 @@ import { AuthService } from '../../core/services/auth.service';
 
     /* Hero Section for Non-logged in Users */
     .hero-section {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -245,13 +245,13 @@ import { AuthService } from '../../core/services/auth.service';
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       color: white;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 6px 16px rgba(93, 173, 226, 0.4);
     }
 
     .btn-secondary {

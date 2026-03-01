@@ -222,7 +222,7 @@ import { takeUntil } from 'rxjs/operators';
       align-items: center;
       min-height: 80vh;
       padding: 20px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
     }
 
     .form-card {
@@ -245,7 +245,7 @@ import { takeUntil } from 'rxjs/operators';
 
     .form-header i {
       font-size: 2.5rem;
-      color: #667eea;
+      color: #5DADE2;
     }
 
     h2 {
@@ -289,12 +289,12 @@ import { takeUntil } from 'rxjs/operators';
 
     label i {
       margin-right: 6px;
-      color: #667eea;
+      color: #5DADE2;
     }
 
     .value {
       float: right;
-      color: #667eea;
+      color: #5DADE2;
       font-weight: bold;
     }
 
@@ -311,8 +311,8 @@ import { takeUntil } from 'rxjs/operators';
 
     .form-control:focus {
       outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      border-color: #5DADE2;
+      box-shadow: 0 0 0 3px rgba(93, 173, 226, 0.1);
     }
 
     .error {
@@ -371,37 +371,37 @@ import { takeUntil } from 'rxjs/operators';
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #667eea;
+      background: #5DADE2;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 2px 6px rgba(93, 173, 226, 0.4);
       border: 2px solid white;
       transition: all 0.2s ease;
     }
 
     .slider::-webkit-slider-thumb:hover {
       transform: scale(1.1);
-      box-shadow: 0 4px 8px rgba(102, 126, 234, 0.6);
+      box-shadow: 0 4px 8px rgba(93, 173, 226, 0.6);
     }
 
     .slider::-moz-range-thumb {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #667eea;
+      background: #5DADE2;
       cursor: pointer;
       border: 2px solid white;
-      box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 2px 6px rgba(93, 173, 226, 0.4);
       transition: all 0.2s ease;
     }
 
     .slider::-moz-range-thumb:hover {
       transform: scale(1.1);
-      box-shadow: 0 4px 8px rgba(102, 126, 234, 0.6);
+      box-shadow: 0 4px 8px rgba(93, 173, 226, 0.6);
     }
 
     .slider-value {
       float: right;
-      color: #667eea;
+      color: #5DADE2;
       font-weight: bold;
       font-size: 1rem;
     }
@@ -447,14 +447,14 @@ import { takeUntil } from 'rxjs/operators';
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       color: white;
       flex: 1;
     }
 
     .btn-primary:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 6px 16px rgba(93, 173, 226, 0.4);
     }
 
     .btn-primary:active:not(:disabled) {

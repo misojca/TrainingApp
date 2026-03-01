@@ -147,11 +147,11 @@ import { takeUntil } from 'rxjs/operators';
       min-height: 100vh;
       padding: 0;
       margin: 0;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
     }
 
     .header-section {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       padding: 40px 20px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
@@ -206,13 +206,13 @@ import { takeUntil } from 'rxjs/operators';
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       color: white;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+      box-shadow: 0 6px 16px rgba(93, 173, 226, 0.4);
     }
 
     .loading {
@@ -290,7 +290,7 @@ import { takeUntil } from 'rxjs/operators';
 
     th i {
       margin-right: 6px;
-      color: #667eea;
+      color: #5DADE2;
     }
 
     td {
@@ -406,12 +406,12 @@ import { takeUntil } from 'rxjs/operators';
     }
 
     .edit-btn {
-      color: #667eea;
+      color: #5DADE2;
     }
 
     .edit-btn:hover {
-      background-color: rgba(102, 126, 234, 0.1);
-      color: #764ba2;
+      background-color: rgba(93, 173, 226, 0.1);
+      color: #2E86C1;
     }
 
     .delete-btn {
@@ -452,13 +452,13 @@ import { takeUntil } from 'rxjs/operators';
 
     .summary-item i {
       font-size: 2rem;
-      color: #667eea;
+      color: #5DADE2;
       width: 50px;
       height: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(102, 126, 234, 0.1);
+      background: rgba(93, 173, 226, 0.1);
       border-radius: 8px;
     }
 

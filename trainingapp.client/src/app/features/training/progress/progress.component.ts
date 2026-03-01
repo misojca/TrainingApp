@@ -158,7 +158,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
   styles: [`
     .progress-container {
       min-height: 100vh;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       padding: 40px 20px;
     }
 
@@ -217,13 +217,13 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
     }
 
     .modern-select:hover {
-      border-color: #667eea;
+      border-color: #5DADE2;
     }
 
     .modern-select:focus {
       outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      border-color: #5DADE2;
+      box-shadow: 0 0 0 3px rgba(93, 173, 226, 0.1);
     }
 
     .modern-select:disabled {
@@ -246,7 +246,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       height: 50px;
       margin: 0 auto 20px;
       border: 4px solid #f0f0f0;
-      border-top: 4px solid #667eea;
+      border-top: 4px solid #5DADE2;
       border-radius: 50%;
       animation: spin 1s linear infinite;
     }
@@ -255,7 +255,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       display: flex;
       align-items: center;
       gap: 10px;
-      color: #667eea;
+      color: #5DADE2;
       font-weight: 500;
     }
 
@@ -263,7 +263,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       width: 20px;
       height: 20px;
       border: 2px solid #f0f0f0;
-      border-top: 2px solid #667eea;
+      border-top: 2px solid #5DADE2;
       border-radius: 50%;
       animation: spin 1s linear infinite;
     }
@@ -318,19 +318,19 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       align-items: center;
       gap: 15px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      border-left: 4px solid #667eea;
+      border-left: 4px solid #5DADE2;
     }
 
     .stat-card.total-duration {
-      border-left-color: #667eea;
+      border-left-color: #5DADE2;
     }
 
     .stat-card.total-workouts {
-      border-left-color: #764ba2;
+      border-left-color: #2E86C1;
     }
 
     .stat-card.avg-difficulty {
-      border-left-color: #f093fb;
+      border-left-color: #1F618D;
     }
 
     .stat-icon {
@@ -372,8 +372,8 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
 
     .week-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(102, 126, 234, 0.2);
-      border-color: #667eea;
+      box-shadow: 0 12px 40px rgba(93, 173, 226, 0.2);
+      border-color: #5DADE2;
     }
 
     .week-header {
@@ -384,7 +384,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
 
     .week-header h3 {
       margin: 0 0 6px 0;
-      color: #667eea;
+      color: #5DADE2;
       font-size: 1.4rem;
     }
 
