@@ -90,7 +90,7 @@ public sealed class TrainingService : ITrainingService
         CancellationToken ct)
     {
         var firstDay = new DateTime(year, month, 1);
-        var lastDay = firstDay.AddMonths(1).AddDays(-1);
+        var lastDay = firstDay.AddMonths(1).AddDays(-1).AddHours(23).AddMinutes(59).AddSeconds(59);
 
         var entries = await _repository.GetByUserAndDateRangeAsync(userId, firstDay, lastDay, ct);
 

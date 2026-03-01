@@ -12,7 +12,7 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
+  background: #ffffff;
   margin: 0;
   padding: 0;
 }
@@ -24,7 +24,7 @@ html, body {
 
 .app-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
+  background: #ffffff;
   display: flex;
   flex-direction: column;
 }

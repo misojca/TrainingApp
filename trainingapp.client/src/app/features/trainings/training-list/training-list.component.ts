@@ -147,7 +147,7 @@ import { takeUntil } from 'rxjs/operators';
       min-height: 100vh;
       padding: 0;
       margin: 0;
-      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
+      background: #ffffff;
     }
 
     .header-section {

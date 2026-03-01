@@ -251,7 +251,7 @@ import { AuthService } from '../../core/services/auth.service';
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(93, 173, 226, 0.4);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
     }
 
     .btn-secondary {

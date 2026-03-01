@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { TrainingService } from '../../../core/services/training.service';
 import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/models/training.model';
 
@@ -158,7 +160,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
   styles: [`
     .progress-container {
       min-height: 100vh;
-      background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
+      background: #ffffff;
       padding: 40px 20px;
     }
 
@@ -564,7 +566,7 @@ export class ProgressComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadAvailableDates();
-  }
+        }
 
   private loadAvailableDates(): void {
     this.isLoadingDates = true;
@@ -574,8 +576,8 @@ export class ProgressComponent implements OnInit {
         this.years = data.years;
         this.months = data.months;
 
-        if (this.years.includes(this.selectedYear)) {
-        } else {
+          if (this.years.includes(this.selectedYear)) {
+          } else {
           this.selectedYear = this.years[this.years.length - 1] || this.selectedYear;
         }
 
