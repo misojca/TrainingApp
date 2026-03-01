@@ -81,7 +81,6 @@ import { AuthService } from '../../core/services/auth.service';
       padding: 0;
     }
 
-    /* Welcome Section for Logged in Users */
     .welcome-section {
       max-width: 800px;
       margin: 60px auto;
@@ -105,7 +104,6 @@ import { AuthService } from '../../core/services/auth.service';
       opacity: 0.95;
     }
 
-    /* Hero Section for Non-logged in Users */
     .hero-section {
       background: linear-gradient(135deg, #5DADE2 0%, #2E86C1 100%);
       display: flex;
@@ -141,7 +139,6 @@ import { AuthService } from '../../core/services/auth.service';
       margin-bottom: 40px;
     }
 
-    /* Features Grid */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -203,7 +200,6 @@ import { AuthService } from '../../core/services/auth.service';
       font-size: 0.95rem;
     }
 
-    /* CTA Section */
     .cta-section {
       text-align: center;
       padding: 30px;
@@ -283,7 +279,6 @@ import { AuthService } from '../../core/services/auth.service';
       font-size: 1.2em;
     }
 
-    /* Responsive Design */
     @media (max-width: 768px) {
       .hero-title {
         font-size: 2.5rem;

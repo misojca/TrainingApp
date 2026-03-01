@@ -13,7 +13,12 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
   template: `
     <div class="progress-container">
       <div class="progress-header">
-        <h1>📊 Monthly Progress</h1>
+        <h1 class="progress-title">
+          <div class="feature-icon progress">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          Monthly Progress
+        </h1>
         <p class="subtitle">Track your training journey</p>
       </div>
 
@@ -23,10 +28,9 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
           <p>Loading available dates...</p>
         </div>
       } @else {
-        <!-- Date Selector -->
         <div class="date-selector-card">
           <div class="form-group">
-            <label for="month">📅 Month</label>
+            <label for="month"><i class="fas fa-calendar"></i> Month</label>
             <select id="month" [(ngModel)]="selectedMonth" (change)="loadProgress()" [disabled]="isLoading" class="modern-select">
               @for (month of months; track month.value) {
                 <option [value]="month.value">{{ month.label }}</option>
@@ -35,7 +39,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
           </div>
 
           <div class="form-group">
-            <label for="year">📆 Year</label>
+            <label for="year"><i class="fas fa-calendar-alt"></i> Year</label>
             <select id="year" [(ngModel)]="selectedYear" (change)="loadProgress()" [disabled]="isLoading" class="modern-select">
               @for (year of years; track year) {
                 <option [value]="year">{{ year }}</option>
@@ -72,7 +76,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
               </div>
             </div>
             <div class="stat-card total-workouts">
-              <div class="stat-icon">💪</div>
+              <div class="stat-icon"><i class="fas fa-dumbbell"></i></div>
               <div class="stat-content">
                 <span class="stat-label">Total Workouts</span>
                 <span class="stat-value">{{ getTotalWorkouts() }}</span>
@@ -151,7 +155,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
 
       @if (errorMessage) {
         <div class="alert alert-danger">
-          <span class="alert-icon">⚠️</span>
+          <span class="alert-icon"><i class="fas fa-exclamation-triangle"></i></span>
           {{ errorMessage }}
         </div>
       }
@@ -180,7 +184,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       opacity: 0.9;
     }
 
-    /* Date Selector */
     .date-selector-card {
       background: white;
       border-radius: 12px;
@@ -234,7 +237,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       opacity: 0.6;
     }
 
-    /* Loading States */
     .loading-state {
       text-align: center;
       padding: 60px 20px;
@@ -274,7 +276,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       to { transform: rotate(360deg); }
     }
 
-    /* Empty State */
     .empty-state {
       background: white;
       border-radius: 12px;
@@ -304,7 +305,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       color: #999;
     }
 
-    /* Stats Header */
     .progress-stats-header {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -356,7 +356,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       font-weight: 700;
     }
 
-    /* Progress Grid */
     .progress-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -395,7 +394,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       font-size: 0.9rem;
     }
 
-    /* Stats Container */
     .stats-container {
       display: flex;
       flex-direction: column;
@@ -438,7 +436,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       font-size: 1.1rem;
     }
 
-    /* Metric Blocks */
     .metric-block {
       display: flex;
       flex-direction: column;
@@ -476,7 +473,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
     .fatigue-medium { color: #ffc107; }
     .fatigue-high { color: #dc3545; }
 
-    /* Progress Bars */
     .progress-bar {
       height: 6px;
       background-color: #e9ecef;
@@ -497,7 +493,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
       background: linear-gradient(90deg, #667eea, #764ba2);
     }
 
-    /* Alert */
     .alert {
       background: white;
       border-radius: 12px;
@@ -516,6 +511,29 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
     .alert-icon {
       font-size: 1.3rem;
     }
+
+    .progress-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Ista ikonica kao na Home */
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: white;
+}
+
+.feature-icon.progress {
+  background: linear-gradient(135deg, #4ECDC4, #44A08D);
+}
 
     /* Responsive */
     @media (max-width: 768px) {

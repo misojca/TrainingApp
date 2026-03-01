@@ -7,7 +7,7 @@ import { AuthResponse, LoginRequest, RegisterRequest, User } from '../models/aut
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'https://localhost:7297/api/auth';
+  private apiUrl = 'http://localhost:5228/api/auth';
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
 
