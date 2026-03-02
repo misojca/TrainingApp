@@ -132,7 +132,6 @@ table {
   width: 100%;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .navbar {
     padding: 1rem;

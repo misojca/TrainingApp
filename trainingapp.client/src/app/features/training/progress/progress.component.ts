@@ -19,7 +19,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
           </div>
           Monthly Progress
         </h1>
-        <p class="subtitle">Track your training journey</p>
+    <p class="subtitle">Track your training journey</p>
       </div>
 
       @if (isLoadingDates) {
@@ -65,11 +65,10 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
           </div>
         }
 
-        <!-- Progress Grid -->
         @if (!isLoading && weeklyProgress.length > 0) {
           <div class="progress-stats-header">
             <div class="stat-card total-duration">
-              <div class="stat-icon">⏱️</div>
+              <div class="stat-icon"><i class="fas fa-stopwatch"></i></div>
               <div class="stat-content">
                 <span class="stat-label">Total Duration</span>
                 <span class="stat-value">{{ getTotalDuration() }} min</span>
@@ -83,7 +82,7 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
               </div>
             </div>
             <div class="stat-card avg-difficulty">
-              <div class="stat-icon">📈</div>
+              <div class="stat-icon"><i class="fas fa-star"></i></div>
               <div class="stat-content">
                 <span class="stat-label">Avg Difficulty</span>
                 <span class="stat-value">{{ getAverageDifficulty() }}/10</span>
@@ -102,14 +101,14 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
                 <div class="stats-container">
                   <div class="stat-row">
                     <div class="stat-item">
-                      <span class="icon">⏱️</span>
+                      <span class="icon"><i class="fas fa-stopwatch"></i></span>
                       <div class="stat-text">
                         <span class="label">Duration</span>
                         <span class="value">{{ week.totalDuration }} min</span>
                       </div>
                     </div>
                     <div class="stat-item">
-                      <span class="icon">💪</span>
+                      <span class="icon"><i class="fas fa-dumbbell"></i></span>
                       <div class="stat-text">
                         <span class="label">Workouts</span>
                         <span class="value">{{ week.trainingCount }}</span>
@@ -130,7 +129,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
                     </div>
                   </div>
 
-                  <!-- Fatigue -->
                   <div class="metric-block">
                     <div class="metric-header">
                       <span class="metric-label">Avg Fatigue</span>
@@ -519,7 +517,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
   gap: 15px;
 }
 
-/* Ista ikonica kao na Home */
 .feature-icon {
   width: 60px;
   height: 60px;
@@ -535,7 +532,6 @@ import { WeeklyProgress, AvailableDates, MonthOption } from '../../../core/model
   background: linear-gradient(135deg, #4ECDC4, #44A08D);
 }
 
-    /* Responsive */
     @media (max-width: 768px) {
       .progress-container {
         padding: 20px 15px;

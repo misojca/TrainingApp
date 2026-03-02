@@ -216,7 +216,6 @@ import { AuthService } from '../../core/services/auth.service';
       font-weight: 700;
     }
 
-    /* Action Buttons */
     .action-buttons,
     .cta-buttons {
       display: flex;
