@@ -53,7 +53,33 @@ A full-stack web application for tracking fitness workouts and monitoring traini
 ### Backend Setup
 
 1. **Navigate to backend directory**
-2. **Create local configuration file** `appsettings.local.json`:
+2. **Create local configuration file** `appsettings.json`:
+ {
+  "ConnectionStrings": {
+    "Default": "Server=(localdb)\\mssqllocaldb;Database=TrainingAppDb;Trusted_Connection=True;TrustServerCertificate=True"
+  },
+  "Jwt": {
+    "Issuer": "TrainingApp",
+    "Audience": "TrainingAppClient",
+    "Key": "YOUR_SUPER_SECRET_KEY_MIN_32_CHARS" 
+  },
+  "EmailSettings": {
+    "SmtpHost": "smtp.gmail.com",
+    "SmtpPort": 587,
+    "FromEmail": "your-email@gmail.com",
+    "FromName": "Training App",
+    "FrontendUrl": "http://localhost:4200",
+    "SmtpPassword": "YOUR_GMAIL_APP_PASSWORD"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+
 3. **Run database migrations**
 4. **Start backend** -> dotnet run
 
