@@ -11,6 +11,13 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Compile Remove="Configurations\**" />
+	  <Content Remove="Configurations\**" />
+	  <EmbeddedResource Remove="Configurations\**" />
+	  <None Remove="Configurations\**" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
 		<PackageReference Include="Microsoft.AspNetCore.SpaProxy">
 			<Version>10.*-*</Version>
@@ -29,10 +36,6 @@
 		<ProjectReference Include="..\trainingapp.client\trainingapp.client.esproj">
 			<ReferenceOutputAssembly>false</ReferenceOutputAssembly>
 		</ProjectReference>
-	</ItemGroup>
-
-	<ItemGroup>
-		<Folder Include="Configurations\" />
 	</ItemGroup>
 
 </Project>

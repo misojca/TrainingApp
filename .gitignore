@@ -361,3 +361,35 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Secutiry - app configuration
+appsettings.Development.json
+appsettings.Production.json
+appsettings.local.json
+appsettings.*.local.json
+
+# Environment variables with secrets
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Database
+*.db-journal
+
+# SSL Certificates
+*.pem
+*.key
+*.crt
+*.pfx
+
+# Private secrets
+secrets.json
+secrets.*.json
+config.local.json
+
+# IDE specific
+.vscode/settings.json
+.idea/
+*.swp
+*.swo

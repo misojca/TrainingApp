@@ -35,7 +35,7 @@ public sealed class AuthService : IAuthService
 
         var user = new ApplicationUser 
         { 
-            UserName = dto.Email, 
+            UserName = dto.Username, 
             Email = dto.Email,
             EmailConfirmed = false,
             EmailConfirmationToken = generatedToken,
@@ -49,8 +49,6 @@ public sealed class AuthService : IAuthService
             var message = string.Join("; ", result.Errors.Select(e => e.Description));
             throw new InvalidOperationException(message);
         }
-
-        _logger.LogInformation($"User created successfully for {dto.Email}");
 
         await _emailService.SendEmailVerificationAsync(
             user.Email!, 
@@ -84,7 +82,6 @@ public sealed class AuthService : IAuthService
     {
         if (string.IsNullOrWhiteSpace(token))
         {
-            _logger.LogInformation("Token is null or empty");
             return false;
         }
 
@@ -96,17 +93,13 @@ public sealed class AuthService : IAuthService
 
         if (user is null)
         {
-            _logger.LogInformation("No user found with this token");
             return false;
         }
 
         if (user.EmailConfirmationTokenExpiry < DateTime.UtcNow)
         {
-            _logger.LogInformation($"Token expired. Expiry: {user.EmailConfirmationTokenExpiry}, Now: {DateTime.UtcNow}");
             return false;
         }
-
-        _logger.LogInformation("Token is valid, confirming email");
 
         user.EmailConfirmed = true;
         user.EmailConfirmationToken = null;
@@ -146,6 +139,7 @@ public sealed class AuthService : IAuthService
         {
             new Claim(JwtRegisteredClaimNames.Sub, user.Id),
             new Claim(JwtRegisteredClaimNames.Email, user.Email ?? string.Empty),
+            new Claim("username", user.UserName ?? string.Empty),
             new Claim(ClaimTypes.NameIdentifier, user.Id),
             new Claim("email_confirmed", user.EmailConfirmed.ToString())
         };
@@ -160,7 +154,7 @@ public sealed class AuthService : IAuthService
 
         var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
 
-        return Task.FromResult(new AuthResponseDto(tokenString, user.Id, user.Email ?? string.Empty));
+        return Task.FromResult(new AuthResponseDto(tokenString, user.Id, user.Email ?? string.Empty, user.UserName ?? string.Empty));
     }
 
     private static string GenerateToken()

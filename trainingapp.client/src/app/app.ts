@@ -32,9 +32,23 @@ import { AuthService } from './core/services/auth.service';
             <a routerLink="/progress" class="nav-link">
               <i class="fas fa-chart-line"></i> Progress
             </a>
-            <button (click)="logout()" class="btn-logout">
-              <i class="fas fa-sign-out-alt"></i> Logout
-            </button>
+
+            <div class="profile-menu">
+              <button class="profile-btn" (click)="toggleProfileMenu()" title="Profile">
+                <i class="fas fa-user-circle"></i>
+              </button>
+
+              @if (showProfileMenu) {
+                <div class="dropdown-menu">
+                  <div class="dropdown-header">
+                    <span class="username">{{ (authService.currentUser$ | async)?.email }}</span>
+                  </div>
+                  <button (click)="logout()" class="dropdown-item logout-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                  </button>
+                </div>
+              }
+            </div>
           }
         </div>
       </nav>
@@ -47,10 +61,17 @@ import { AuthService } from './core/services/auth.service';
   styleUrls: ['./app.css']
 })
 export class App {
+  showProfileMenu = false;
+
   constructor(public authService: AuthService, private router: Router) { }
+
+  toggleProfileMenu(): void {
+    this.showProfileMenu = !this.showProfileMenu;
+  }
 
   logout(): void {
     this.authService.logout();
+    this.showProfileMenu = false;
     this.router.navigate(['/home']);
   }
 }

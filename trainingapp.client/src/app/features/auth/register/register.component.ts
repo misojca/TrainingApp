@@ -31,6 +31,24 @@ import { AuthService } from '../../../core/services/auth.service';
 
         <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
           <div class="form-group">
+            <label for="username">
+              <i class="fas fa-user"></i> Username
+            </label>
+            <input 
+              type="text" 
+              id="username" 
+              formControlName="username" 
+              class="form-control"
+              placeholder="Choose a username"
+              [class.is-invalid]="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+            @if (registerForm.get('username')?.invalid && registerForm.get('username')?.touched) {
+              <div class="invalid-feedback">
+                <i class="fas fa-times-circle"></i> Username is required (3+ characters)
+              </div>
+            }
+          </div>
+
+          <div class="form-group">
             <label for="email">
               <i class="fas fa-envelope"></i> Email Address
             </label>
@@ -319,6 +337,7 @@ export class RegisterComponent {
     private router: Router
   ) {
     this.registerForm = this.fb.group({
+      username: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(8)]],
       confirmPassword: ['', Validators.required]
@@ -338,9 +357,9 @@ export class RegisterComponent {
     this.errorMessage = '';
     this.successMessage = '';
 
-    const { email, password } = this.registerForm.value;
+    const { username, email, password } = this.registerForm.value;
 
-    this.authService.register({ email, password }).subscribe({
+    this.authService.register({ username, email, password }).subscribe({
       next: (response) => {
         this.isLoading = false;
         this.successMessage = 'Registration successful! Please check your email and click the verification link to activate your account.';

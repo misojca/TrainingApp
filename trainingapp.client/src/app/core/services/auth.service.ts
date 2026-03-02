@@ -41,6 +41,7 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem('token');
+    localStorage.removeItem('username');
     this.currentUserSubject.next(null);
   }
 
@@ -54,19 +55,26 @@ export class AuthService {
 
   private setSession(authResult: AuthResponse): void {
     localStorage.setItem('token', authResult.token);
+    localStorage.setItem('username', authResult.username || '');
+    localStorage.setItem('email', authResult.email || '');
     this.currentUserSubject.next({
       userId: authResult.userId,
-      email: authResult.email
+      email: authResult.email,
+      username: authResult.username || ''
     });
   }
 
   private loadUserFromToken(): void {
     const token = this.getToken();
-    if (token) {
+    const username = localStorage.getItem('username');
+    const email = localStorage.getItem('email');
+
+    if (token && username) {
       const payload = this.parseJwt(token);
       this.currentUserSubject.next({
         userId: payload.sub,
-        email: payload.email
+        email: email || payload.email || '',
+        username: username
       });
     }
   }

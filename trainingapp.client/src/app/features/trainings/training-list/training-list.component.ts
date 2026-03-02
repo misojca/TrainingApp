@@ -568,7 +568,6 @@ export class TrainingListComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.loadTrainings();
 
-    // Očisti treninke kada se korisnik odjavi
     this.authService.currentUser$.pipe(
       takeUntil(this.destroy$)
     ).subscribe(user => {
@@ -677,9 +676,9 @@ export class TrainingListComponent implements OnInit, OnDestroy {
 
   getExerciseIcon(type: number): string {
     const icons: Record<number, string> = {
-      1: 'fas fa-person-running',      // Cardio
-      2: 'fas fa-dumbbell',             // Strength
-      3: 'fas fa-spa'                   // Flexibility
+      1: 'fas fa-person-running',      
+      2: 'fas fa-dumbbell',             
+      3: 'fas fa-spa'                  
     };
     return icons[type] || 'fas fa-heartbeat';
   }

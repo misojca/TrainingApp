@@ -11,7 +11,7 @@ import { AuthService } from '../../core/services/auth.service';
     <div class="home-container">
       @if (authService.currentUser$ | async; as user) {
         <div class="welcome-section">
-          <h1>Welcome back, {{ user.email }}!</h1>
+          <h1>Welcome back, {{ user.username || 'User' }}!</h1>
           <p>Continue tracking your training progress</p>
           <div class="action-buttons">
             <a routerLink="/trainings" class="btn btn-primary">
